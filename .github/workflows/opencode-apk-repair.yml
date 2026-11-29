@@ -1,8 +1,10 @@
 name: OpenCode autonomous JARVIS developer
 
 on:
-  push:
-    branches: [infra/opencode-model-fix-20261129]
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - .github/workflows/opencode-apk-repair.yml
   issue_comment:
     types: [created]
   schedule:
