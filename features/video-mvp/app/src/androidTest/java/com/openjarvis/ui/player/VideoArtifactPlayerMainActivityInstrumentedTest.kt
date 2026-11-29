@@ -299,21 +299,17 @@ class VideoArtifactPlayerMainActivityInstrumentedTest {
     }
 
     /**
-     * Read the target Activity's own accessibility tree. UiAutomation.rootInActiveWindow can
-     * point at the instrumentation/launcher window during startActivitySync even while the
-     * requested Activity has drawn; that produced an empty milestone set despite a visible UI.
+     * UiAutomation supplies framework-sealed accessibility nodes. During startActivitySync
+     * its active root can briefly belong to the launcher/instrumentation window, so accept
+     * only a root whose package matches the Activity under test.
      */
     private fun activityRoot(
         instrumentation: Instrumentation,
         activity: Activity
     ): AccessibilityNodeInfo? {
-        var root: AccessibilityNodeInfo? = null
-        instrumentation.runOnMainSync {
-            if (!activity.isFinishing) {
-                root = activity.window.decorView.createAccessibilityNodeInfo()
-            }
-        }
-        return root
+        if (activity.isFinishing) return null
+        val root = instrumentation.uiAutomation.rootInActiveWindow ?: return null
+        return root.takeIf { it.packageName?.toString() == activity.packageName }
     }
 
     private fun awaitDashboardReady(
