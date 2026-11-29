@@ -574,7 +574,7 @@ class VideoArtifactPlayerInstrumentedTest {
             }
             var root: AccessibilityNodeInfo? = null
             instrumentation.runOnMainSync {
-                if (!activity.isFinishing) root = activity.window.decorView.createAccessibilityNodeInfo()
+                if (!activity.isFinishing) root = activity.window.decorView.createAccessibilityNodeInfo()?.apply { setSealed(true) }
             }
             val matches = root?.findAccessibilityNodeInfosByText(text).orEmpty()
             for (match in matches) {
