@@ -185,7 +185,7 @@ class VideoArtifactPlayerMainActivityInstrumentedTest {
             assertEquals(3, JSONArray(completed.artifactRefs).length())
             val goal = completed.goal
 
-            scrollToDashboardTop(instrumentation)
+            scrollToDashboardTop(instrumentation, requireNotNull(activityRef.get()))
             awaitArchiveRowAndClick(
                 instrumentation = instrumentation,
                 activity = requireNotNull(activityRef.get()),
