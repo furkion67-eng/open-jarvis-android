@@ -493,15 +493,6 @@ class VideoArtifactPlayerMainActivityInstrumentedTest {
     private fun containsVisibleText(root: AccessibilityNodeInfo?, text: String): Boolean =
         root?.findAccessibilityNodeInfosByText(text).orEmpty().any { it.isVisibleToUser }
 
-    private fun scrollForward(root: AccessibilityNodeInfo?): Boolean {
-        if (root == null) return false
-        if (root.isScrollable && root.performAction(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD)) return true
-        for (index in 0 until root.childCount) {
-            if (scrollForward(root.getChild(index))) return true
-        }
-        return false
-    }
-
     private fun findVideoView(view: View): VideoView? {
         if (view is VideoView) return view
         if (view is ViewGroup) {
