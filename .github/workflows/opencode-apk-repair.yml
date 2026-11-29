@@ -1,6 +1,8 @@
 name: OpenCode autonomous JARVIS developer
 
 on:
+  push:
+    branches: [infra/opencode-model-fix-20261129]
   issue_comment:
     types: [created]
   schedule:
