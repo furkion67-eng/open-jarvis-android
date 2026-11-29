@@ -324,9 +324,14 @@ class VideoArtifactPlayerMainActivityInstrumentedTest {
             "JARVIS video arşivi"
         )
         val found = linkedSetOf<String>()
+        var lastRootPackage: String? = null
+        var lastRootText = "<no active root>"
         val deadline = launchStartedAt + timeoutMs
         while (SystemClock.elapsedRealtime() < deadline) {
-            val root = activityRoot(instrumentation, activity)
+            val rawRoot = instrumentation.uiAutomation.rootInActiveWindow
+            lastRootPackage = rawRoot?.packageName?.toString()
+            lastRootText = visibleTextSummary(rawRoot)
+            val root = rawRoot?.takeIf { it.packageName?.toString() == activity.packageName && !activity.isFinishing }
             required.forEach { text ->
                 if (containsVisibleText(root, text)) found += text
             }
@@ -344,8 +349,24 @@ class VideoArtifactPlayerMainActivityInstrumentedTest {
         }
         throw AssertionError(
             "Real Dashboard was not ready within ${timeoutMs} ms. Visible milestones: " +
-                found.joinToString(", ") + "; required: " + required.joinToString(", ")
+                found.joinToString(", ") + "; required: " + required.joinToString(", ") +
+                "; activity=${activity.javaClass.name}, finishing=${activity.isFinishing}, " +
+                "focus=${hasWindowFocusOnMain(instrumentation, activity)}, rootPackage=$lastRootPackage, " +
+                "rootText=$lastRootText"
         )
+    }
+
+    private fun visibleTextSummary(root: AccessibilityNodeInfo?): String {
+        if (root == null) return "<no active root>"
+        val values = mutableListOf<String>()
+        fun visit(node: AccessibilityNodeInfo?) {
+            if (node == null || values.size >= 40) return
+            val value = node.text?.toString()?.trim().orEmpty()
+            if (value.isNotEmpty() && node.isVisibleToUser) values += value
+            for (index in 0 until node.childCount) visit(node.getChild(index))
+        }
+        visit(root)
+        return values.joinToString(" | ").take(1200).ifEmpty { "<no visible text>" }
     }
 
     private fun scrollToDashboardTop(instrumentation: Instrumentation, activity: Activity) {
