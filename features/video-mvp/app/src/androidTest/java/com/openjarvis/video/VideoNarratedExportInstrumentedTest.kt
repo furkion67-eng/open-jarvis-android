@@ -132,10 +132,12 @@ class VideoNarratedExportInstrumentedTest {
                 "The exact hook wording must survive readable cue splitting",
                 reconstructedCaptionText.contains(storyPlan.hookText)
             )
-            storyPlan.scenes.forEach { scene ->
-                val spokenSceneText = "${scene.heading}. ${scene.caption}"
+            storyPlan.scenes.forEachIndexed { index, scene ->
+                // VideoNarrationComposer speaks only the caption for scene 1;
+                // later scenes speak heading + caption. Assert the actual TTS contract.
+                val spokenSceneText = if (index == 0) scene.caption else "${scene.heading}. ${scene.caption}"
                 assertTrue(
-                    "Every scene's complete spoken wording must survive readable cue splitting",
+                    "Scene ${index + 1} spoken wording must survive readable cue splitting",
                     reconstructedCaptionText.contains(spokenSceneText)
                 )
             }
