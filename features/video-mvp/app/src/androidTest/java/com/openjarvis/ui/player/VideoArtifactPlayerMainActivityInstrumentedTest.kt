@@ -318,10 +318,13 @@ class VideoArtifactPlayerMainActivityInstrumentedTest {
         launchStartedAt: Long,
         timeoutMs: Long
     ): Long {
+        // Assert the actual production Dashboard copy. The older labels below were
+        // never rendered by MainActivity/DashboardScreen and caused a false readiness
+        // timeout even while the real archive and device-action controls were visible.
         val required = listOf(
-            "OPEN JARVIS",
-            "Türkçe sesli video üretimi",
-            "JARVIS video arşivi"
+            "Kaydedilmiş videolar",
+            "Oynatmak için arşivden bir video seç.",
+            "Telefon araçlarını göster"
         )
         val found = linkedSetOf<String>()
         var lastRootPackage: String? = null
