@@ -530,8 +530,24 @@ class VideoArtifactPlayerMainActivityInstrumentedTest {
         throw AssertionError("The embedded MainActivity player did not advance the persisted URI by 500 ms.")
     }
 
-    private fun containsVisibleText(root: AccessibilityNodeInfo?, text: String): Boolean =
-        root?.findAccessibilityNodeInfosByText(text).orEmpty().any { it.isVisibleToUser }
+    private fun containsVisibleText(root: AccessibilityNodeInfo?, text: String): Boolean {
+        if (root == null) return false
+        // Compose accessibility nodes can expose visible copy through merged descendants
+        // even when findAccessibilityNodeInfosByText() returns no match on emulator API 33/34.
+        // Walk the framework-sealed tree and inspect both text and contentDescription.
+        fun visit(node: AccessibilityNodeInfo?): Boolean {
+            if (node == null) return false
+            if (node.isVisibleToUser &&
+                (node.text?.toString()?.contains(text, ignoreCase = false) == true ||
+                    node.contentDescription?.toString()?.contains(text, ignoreCase = false) == true)
+            ) return true
+            for (index in 0 until node.childCount) {
+                if (visit(node.getChild(index))) return true
+            }
+            return false
+        }
+        return visit(root)
+    }
 
     private fun findVideoView(view: View): VideoView? {
         if (view is VideoView) return view
