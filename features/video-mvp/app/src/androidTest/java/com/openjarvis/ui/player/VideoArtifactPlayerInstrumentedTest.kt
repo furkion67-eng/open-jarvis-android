@@ -1,6 +1,7 @@
 package com.openjarvis.ui.player
 
 import android.app.Instrumentation
+import android.graphics.Rect
 import android.content.ContentValues
 import android.content.Intent
 import android.content.IntentFilter
@@ -23,6 +24,7 @@ import com.openjarvis.tasks.VIDEO_TASK_EXECUTION_MODE
 import com.openjarvis.tasks.VideoArtifactMetadataCodec
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.junit.Assert.assertEquals
@@ -284,6 +286,15 @@ class VideoArtifactPlayerInstrumentedTest {
                 videoArtifactMetadataJson = olderMetadataJson
             )
             database.taskDao().insert(olderArtifact)
+            val visibleArchiveRows = database.taskDao().observeSuccessfulVideoArtifacts(
+                succeededStatus = JarvisTaskStatus.SUCCEEDED.storageValue,
+                limit = 10,
+                offset = 0
+            ).first()
+            assertTrue(
+                "The persisted older fixture must be included by the production archive query before UI selection.",
+                visibleArchiveRows.any { it.id == olderId }
+            )
             assertTrue(
                 "The duplicated older MP4/SRT pair must pass the production player validator.",
                 VideoArtifactPlaybackValidator.inspect(
@@ -572,9 +583,29 @@ class VideoArtifactPlayerInstrumentedTest {
                     if (clickable.performAction(AccessibilityNodeInfo.ACTION_CLICK)) return
                 }
             }
-            SystemClock.sleep(100)
+            if (scrollForward(root)) {
+                SystemClock.sleep(100)
+            } else {
+                SystemClock.sleep(100)
+            }
         }
         throw AssertionError("Could not find and click enabled Compose control: " + text)
+    }
+
+    private fun scrollForward(root: AccessibilityNodeInfo?): Boolean {
+        if (root == null) return false
+        val candidates = mutableListOf<AccessibilityNodeInfo>()
+        fun collect(node: AccessibilityNodeInfo?) {
+            if (node == null) return
+            if (node.isScrollable && node.isVisibleToUser) candidates += node
+            for (index in 0 until node.childCount) collect(node.getChild(index))
+        }
+        collect(root)
+        val target = candidates.maxByOrNull { node ->
+            val bounds = Rect().also(node::getBoundsInScreen)
+            bounds.width().toLong() * bounds.height().toLong()
+        } ?: return false
+        return target.performAction(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD)
     }
 
     private fun findVideoView(view: View): VideoView? {
