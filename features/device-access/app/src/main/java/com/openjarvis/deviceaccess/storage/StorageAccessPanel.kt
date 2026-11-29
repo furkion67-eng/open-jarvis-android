@@ -387,29 +387,38 @@ private fun StorageAccessPanelContent(
                 ) {
                     items(visibleEntries, key = { it.uri.toString() }) { entry ->
                         Card(
-                            modifier = Modifier.fillMaxWidth().clickable {
-                                if (entry.isDirectory) {
-                                    parentDocumentId = DocumentsContract.getDocumentId(entry.uri)
-                                    selectedForDeletion = null
-                                    searchQuery = ""
-                                } else {
-                                    val view = Intent(Intent.ACTION_VIEW).apply {
-                                        setDataAndType(entry.uri, entry.mimeType ?: "*/*")
-                                        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                                    }
-                                    try {
-                                        launchIntent(view)
-                                    } catch (_: Exception) {
-                                        status = "Bu dosya türünü açabilecek uygulama bulunamadı."
-                                    }
-                                }
-                            }
+                            // Keep the row container non-clickable. Its action buttons (open,
+                            // share, delete, rename, copy and move) must retain independent
+                            // semantics; a clickable parent Card swallowed nested TextButton
+                            // actions in the real Android accessibility/Compose test path.
+                            modifier = Modifier.fillMaxWidth()
                         ) {
                             Column(Modifier.padding(10.dp)) {
-                                Text(
-                                    (if (entry.isDirectory) "📁 " else "📄 ") + entry.name,
-                                    style = MaterialTheme.typography.bodyMedium
-                                )
+                                TextButton(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    onClick = {
+                                        if (entry.isDirectory) {
+                                            parentDocumentId = DocumentsContract.getDocumentId(entry.uri)
+                                            selectedForDeletion = null
+                                            searchQuery = ""
+                                        } else {
+                                            val view = Intent(Intent.ACTION_VIEW).apply {
+                                                setDataAndType(entry.uri, entry.mimeType ?: "*/*")
+                                                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                                            }
+                                            try {
+                                                launchIntent(view)
+                                            } catch (_: Exception) {
+                                                status = "Bu dosya türünü açabilecek uygulama bulunamadı."
+                                            }
+                                        }
+                                    }
+                                ) {
+                                    Text(
+                                        (if (entry.isDirectory) "📁 " else "📄 ") + entry.name,
+                                        style = MaterialTheme.typography.bodyMedium
+                                    )
+                                }
                                 if (!entry.isDirectory) {
                                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                         androidx.compose.material3.TextButton(onClick = {

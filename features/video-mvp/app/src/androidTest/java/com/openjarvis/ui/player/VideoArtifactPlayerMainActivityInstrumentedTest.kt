@@ -85,8 +85,14 @@ class VideoArtifactPlayerMainActivityInstrumentedTest {
                                 SystemClock.elapsedRealtime() - launchStartedAt
                             )
                             firstFrameDrawn.countDown()
-                            if (decor.viewTreeObserver.isAlive) {
-                                decor.viewTreeObserver.removeOnDrawListener(this)
+                            // ViewTreeObserver forbids removing an OnDrawListener while
+                            // dispatchOnDraw is iterating its listener set. Defer removal
+                            // until after this traversal; the latch still records this first frame.
+                            decor.post {
+                                val currentObserver = decor.viewTreeObserver
+                                if (currentObserver.isAlive) {
+                                    currentObserver.removeOnDrawListener(this)
+                                }
                             }
                         }
                     })
@@ -124,7 +130,7 @@ class VideoArtifactPlayerMainActivityInstrumentedTest {
             )
             // awaitDashboardReady traverses the Dashboard to find the archive milestone.
             // Reset every scrollable container before creating/locating the new archive row.
-            scrollToDashboardTop(instrumentation)
+            scrollToDashboardTop(instrumentation, requireNotNull(activityRef.get()))
             assertTrue("The Dashboard must become usable within 20 seconds.", dashboardReadyMs <= DASHBOARD_READY_BUDGET_MS)
             assertTrue(
                 "The real MainActivity must own window focus after Dashboard readiness.",
@@ -179,9 +185,10 @@ class VideoArtifactPlayerMainActivityInstrumentedTest {
             assertEquals(3, JSONArray(completed.artifactRefs).length())
             val goal = completed.goal
 
-            scrollToDashboardTop(instrumentation)
+            scrollToDashboardTop(instrumentation, requireNotNull(activityRef.get()))
             awaitArchiveRowAndClick(
                 instrumentation = instrumentation,
+                activity = requireNotNull(activityRef.get()),
                 taskGoal = goal,
                 timeoutMs = 30_000L
             )
@@ -291,21 +298,43 @@ class VideoArtifactPlayerMainActivityInstrumentedTest {
         return hasFocus
     }
 
+    /**
+     * UiAutomation supplies framework-sealed accessibility nodes. During startActivitySync
+     * its active root can briefly belong to the launcher/instrumentation window, so accept
+     * only a root whose package matches the Activity under test.
+     */
+    private fun activityRoot(
+        instrumentation: Instrumentation,
+        activity: Activity
+    ): AccessibilityNodeInfo? {
+        if (activity.isFinishing) return null
+        val root = instrumentation.uiAutomation.rootInActiveWindow ?: return null
+        return root.takeIf { it.packageName?.toString() == activity.packageName }
+    }
+
     private fun awaitDashboardReady(
         instrumentation: Instrumentation,
         activity: Activity,
         launchStartedAt: Long,
         timeoutMs: Long
     ): Long {
+        // Assert the actual production Dashboard copy. The older labels below were
+        // never rendered by MainActivity/DashboardScreen and caused a false readiness
+        // timeout even while the real archive and device-action controls were visible.
         val required = listOf(
-            "OPEN JARVIS",
-            "Türkçe sesli video üretimi",
-            "JARVIS video arşivi"
+            "Kaydedilmiş videolar",
+            "Oynatmak için arşivden bir video seç.",
+            "Telefon araçlarını göster"
         )
         val found = linkedSetOf<String>()
+        var lastRootPackage: String? = null
+        var lastRootText = "<no active root>"
         val deadline = launchStartedAt + timeoutMs
         while (SystemClock.elapsedRealtime() < deadline) {
-            val root = instrumentation.uiAutomation.rootInActiveWindow
+            val rawRoot = instrumentation.uiAutomation.rootInActiveWindow
+            lastRootPackage = rawRoot?.packageName?.toString()
+            lastRootText = visibleTextSummary(rawRoot)
+            val root = rawRoot?.takeIf { it.packageName?.toString() == activity.packageName && !activity.isFinishing }
             required.forEach { text ->
                 if (containsVisibleText(root, text)) found += text
             }
@@ -323,15 +352,31 @@ class VideoArtifactPlayerMainActivityInstrumentedTest {
         }
         throw AssertionError(
             "Real Dashboard was not ready within ${timeoutMs} ms. Visible milestones: " +
-                found.joinToString(", ") + "; required: " + required.joinToString(", ")
+                found.joinToString(", ") + "; required: " + required.joinToString(", ") +
+                "; activity=${activity.javaClass.name}, finishing=${activity.isFinishing}, " +
+                "focus=${hasWindowFocusOnMain(instrumentation, activity)}, rootPackage=$lastRootPackage, " +
+                "rootText=$lastRootText"
         )
     }
 
-    private fun scrollToDashboardTop(instrumentation: Instrumentation) {
+    private fun visibleTextSummary(root: AccessibilityNodeInfo?): String {
+        if (root == null) return "<no active root>"
+        val values = mutableListOf<String>()
+        fun visit(node: AccessibilityNodeInfo?) {
+            if (node == null || values.size >= 40) return
+            val value = node.text?.toString()?.trim().orEmpty()
+            if (value.isNotEmpty() && node.isVisibleToUser) values += value
+            for (index in 0 until node.childCount) visit(node.getChild(index))
+        }
+        visit(root)
+        return values.joinToString(" | ").take(1200).ifEmpty { "<no visible text>" }
+    }
+
+    private fun scrollToDashboardTop(instrumentation: Instrumentation, activity: Activity) {
         val deadline = SystemClock.elapsedRealtime() + SCROLL_RESET_BUDGET_MS
         var actions = 0
         while (SystemClock.elapsedRealtime() < deadline) {
-            val root = instrumentation.uiAutomation.rootInActiveWindow
+            val root = activityRoot(instrumentation, activity)
             if (root == null) {
                 SystemClock.sleep(50)
                 continue
@@ -346,23 +391,42 @@ class VideoArtifactPlayerMainActivityInstrumentedTest {
         throw AssertionError("Dashboard scroll position could not be restored to the top within the bounded reset budget.")
     }
 
-    private fun scrollBackward(root: AccessibilityNodeInfo?): Boolean {
+    private fun scrollBackward(root: AccessibilityNodeInfo?): Boolean =
+        performOnLargestScrollableContainer(root, AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD)
+
+    /**
+     * The Dashboard contains nested scrollables (for example, the task list inside the page).
+     * Depth-first scrolling repeatedly moved the inner task list and never exposed the video
+     * archive lower on the real Dashboard. Prefer the largest visible scroll container.
+     */
+    private fun scrollForward(root: AccessibilityNodeInfo?): Boolean =
+        performOnLargestScrollableContainer(root, AccessibilityNodeInfo.ACTION_SCROLL_FORWARD)
+
+    private fun performOnLargestScrollableContainer(root: AccessibilityNodeInfo?, action: Int): Boolean {
         if (root == null) return false
-        if (root.isScrollable && root.performAction(AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD)) return true
-        for (index in 0 until root.childCount) {
-            if (scrollBackward(root.getChild(index))) return true
+        val candidates = mutableListOf<AccessibilityNodeInfo>()
+        fun collect(node: AccessibilityNodeInfo?) {
+            if (node == null) return
+            if (node.isScrollable && node.isVisibleToUser) candidates += node
+            for (index in 0 until node.childCount) collect(node.getChild(index))
         }
-        return false
+        collect(root)
+        val target = candidates.maxByOrNull { node ->
+            val bounds = Rect().also(node::getBoundsInScreen)
+            bounds.width().toLong() * bounds.height().toLong()
+        } ?: return false
+        return target.performAction(action)
     }
 
     private fun awaitArchiveRowAndClick(
         instrumentation: Instrumentation,
+        activity: Activity,
         taskGoal: String,
         timeoutMs: Long
     ) {
         val deadline = SystemClock.elapsedRealtime() + timeoutMs
         while (SystemClock.elapsedRealtime() < deadline) {
-            val root = instrumentation.uiAutomation.rootInActiveWindow
+            val root = activityRoot(instrumentation, activity)
             val archiveHeader = root?.findAccessibilityNodeInfosByText("JARVIS video arşivi")
                 .orEmpty()
                 .filter { it.isVisibleToUser }
@@ -466,16 +530,23 @@ class VideoArtifactPlayerMainActivityInstrumentedTest {
         throw AssertionError("The embedded MainActivity player did not advance the persisted URI by 500 ms.")
     }
 
-    private fun containsVisibleText(root: AccessibilityNodeInfo?, text: String): Boolean =
-        root?.findAccessibilityNodeInfosByText(text).orEmpty().any { it.isVisibleToUser }
-
-    private fun scrollForward(root: AccessibilityNodeInfo?): Boolean {
+    private fun containsVisibleText(root: AccessibilityNodeInfo?, text: String): Boolean {
         if (root == null) return false
-        if (root.isScrollable && root.performAction(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD)) return true
-        for (index in 0 until root.childCount) {
-            if (scrollForward(root.getChild(index))) return true
+        // Compose accessibility nodes can expose visible copy through merged descendants
+        // even when findAccessibilityNodeInfosByText() returns no match on emulator API 33/34.
+        // Walk the framework-sealed tree and inspect both text and contentDescription.
+        fun visit(node: AccessibilityNodeInfo?): Boolean {
+            if (node == null) return false
+            if (node.isVisibleToUser &&
+                (node.text?.toString()?.contains(text, ignoreCase = false) == true ||
+                    node.contentDescription?.toString()?.contains(text, ignoreCase = false) == true)
+            ) return true
+            for (index in 0 until node.childCount) {
+                if (visit(node.getChild(index))) return true
+            }
+            return false
         }
-        return false
+        return visit(root)
     }
 
     private fun findVideoView(view: View): VideoView? {
