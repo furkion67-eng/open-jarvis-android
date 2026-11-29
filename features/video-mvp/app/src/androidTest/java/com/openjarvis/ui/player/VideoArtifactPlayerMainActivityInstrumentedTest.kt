@@ -310,7 +310,7 @@ class VideoArtifactPlayerMainActivityInstrumentedTest {
         var root: AccessibilityNodeInfo? = null
         instrumentation.runOnMainSync {
             if (!activity.isFinishing) {
-                root = activity.window.decorView.createAccessibilityNodeInfo()?.apply { setSealed(true) }
+                root = activity.window.decorView.createAccessibilityNodeInfo()
             }
         }
         return root
