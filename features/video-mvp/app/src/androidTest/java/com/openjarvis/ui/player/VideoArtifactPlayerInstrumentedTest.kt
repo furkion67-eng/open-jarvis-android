@@ -572,11 +572,14 @@ class VideoArtifactPlayerInstrumentedTest {
             if (activity.isFinishing || DashboardPlayerTestActivity.current !== activity) {
                 throw AssertionError("The embedded-player Activity changed while waiting for: " + text)
             }
-            var root: AccessibilityNodeInfo? = null
-            instrumentation.runOnMainSync {
-                if (!activity.isFinishing) root = activity.window.decorView.createAccessibilityNodeInfo()
+            // View.createAccessibilityNodeInfo() returns an unsealed node. Use the
+            // framework-provided UiAutomation tree, which is sealed and safe to query.
+            val root = instrumentation.uiAutomation.rootInActiveWindow
+            if (root?.packageName?.toString() != activity.packageName) {
+                SystemClock.sleep(100)
+                continue
             }
-            val matches = root?.findAccessibilityNodeInfosByText(text).orEmpty()
+            val matches = root.findAccessibilityNodeInfosByText(text).orEmpty()
             for (match in matches) {
                 var clickable: AccessibilityNodeInfo? = match
                 while (clickable != null && !clickable.isClickable) {
