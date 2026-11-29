@@ -130,7 +130,7 @@ class VideoArtifactPlayerMainActivityInstrumentedTest {
             )
             // awaitDashboardReady traverses the Dashboard to find the archive milestone.
             // Reset every scrollable container before creating/locating the new archive row.
-            scrollToDashboardTop(instrumentation)
+            scrollToDashboardTop(instrumentation, requireNotNull(activityRef.get()))
             assertTrue("The Dashboard must become usable within 20 seconds.", dashboardReadyMs <= DASHBOARD_READY_BUDGET_MS)
             assertTrue(
                 "The real MainActivity must own window focus after Dashboard readiness.",
@@ -188,6 +188,7 @@ class VideoArtifactPlayerMainActivityInstrumentedTest {
             scrollToDashboardTop(instrumentation)
             awaitArchiveRowAndClick(
                 instrumentation = instrumentation,
+                activity = requireNotNull(activityRef.get()),
                 taskGoal = goal,
                 timeoutMs = 30_000L
             )
@@ -297,6 +298,24 @@ class VideoArtifactPlayerMainActivityInstrumentedTest {
         return hasFocus
     }
 
+    /**
+     * Read the target Activity's own accessibility tree. UiAutomation.rootInActiveWindow can
+     * point at the instrumentation/launcher window during startActivitySync even while the
+     * requested Activity has drawn; that produced an empty milestone set despite a visible UI.
+     */
+    private fun activityRoot(
+        instrumentation: Instrumentation,
+        activity: Activity
+    ): AccessibilityNodeInfo? {
+        var root: AccessibilityNodeInfo? = null
+        instrumentation.runOnMainSync {
+            if (!activity.isFinishing) {
+                root = activity.window.decorView.createAccessibilityNodeInfo()
+            }
+        }
+        return root
+    }
+
     private fun awaitDashboardReady(
         instrumentation: Instrumentation,
         activity: Activity,
@@ -311,7 +330,7 @@ class VideoArtifactPlayerMainActivityInstrumentedTest {
         val found = linkedSetOf<String>()
         val deadline = launchStartedAt + timeoutMs
         while (SystemClock.elapsedRealtime() < deadline) {
-            val root = instrumentation.uiAutomation.rootInActiveWindow
+            val root = activityRoot(instrumentation, activity)
             required.forEach { text ->
                 if (containsVisibleText(root, text)) found += text
             }
@@ -333,11 +352,11 @@ class VideoArtifactPlayerMainActivityInstrumentedTest {
         )
     }
 
-    private fun scrollToDashboardTop(instrumentation: Instrumentation) {
+    private fun scrollToDashboardTop(instrumentation: Instrumentation, activity: Activity) {
         val deadline = SystemClock.elapsedRealtime() + SCROLL_RESET_BUDGET_MS
         var actions = 0
         while (SystemClock.elapsedRealtime() < deadline) {
-            val root = instrumentation.uiAutomation.rootInActiveWindow
+            val root = activityRoot(instrumentation, activity)
             if (root == null) {
                 SystemClock.sleep(50)
                 continue
@@ -381,12 +400,13 @@ class VideoArtifactPlayerMainActivityInstrumentedTest {
 
     private fun awaitArchiveRowAndClick(
         instrumentation: Instrumentation,
+        activity: Activity,
         taskGoal: String,
         timeoutMs: Long
     ) {
         val deadline = SystemClock.elapsedRealtime() + timeoutMs
         while (SystemClock.elapsedRealtime() < deadline) {
-            val root = instrumentation.uiAutomation.rootInActiveWindow
+            val root = activityRoot(instrumentation, activity)
             val archiveHeader = root?.findAccessibilityNodeInfosByText("JARVIS video arşivi")
                 .orEmpty()
                 .filter { it.isVisibleToUser }
