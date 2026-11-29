@@ -352,13 +352,31 @@ class VideoArtifactPlayerMainActivityInstrumentedTest {
         throw AssertionError("Dashboard scroll position could not be restored to the top within the bounded reset budget.")
     }
 
-    private fun scrollBackward(root: AccessibilityNodeInfo?): Boolean {
+    private fun scrollBackward(root: AccessibilityNodeInfo?): Boolean =
+        performOnLargestScrollableContainer(root, AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD)
+
+    /**
+     * The Dashboard contains nested scrollables (for example, the task list inside the page).
+     * Depth-first scrolling repeatedly moved the inner task list and never exposed the video
+     * archive lower on the real Dashboard. Prefer the largest visible scroll container.
+     */
+    private fun scrollForward(root: AccessibilityNodeInfo?): Boolean =
+        performOnLargestScrollableContainer(root, AccessibilityNodeInfo.ACTION_SCROLL_FORWARD)
+
+    private fun performOnLargestScrollableContainer(root: AccessibilityNodeInfo?, action: Int): Boolean {
         if (root == null) return false
-        if (root.isScrollable && root.performAction(AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD)) return true
-        for (index in 0 until root.childCount) {
-            if (scrollBackward(root.getChild(index))) return true
+        val candidates = mutableListOf<AccessibilityNodeInfo>()
+        fun collect(node: AccessibilityNodeInfo?) {
+            if (node == null) return
+            if (node.isScrollable && node.isVisibleToUser) candidates += node
+            for (index in 0 until node.childCount) collect(node.getChild(index))
         }
-        return false
+        collect(root)
+        val target = candidates.maxByOrNull { node ->
+            val bounds = Rect().also(node::getBoundsInScreen)
+            bounds.width().toLong() * bounds.height().toLong()
+        } ?: return false
+        return target.performAction(action)
     }
 
     private fun awaitArchiveRowAndClick(
