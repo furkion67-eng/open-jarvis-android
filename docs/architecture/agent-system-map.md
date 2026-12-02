@@ -1,78 +1,76 @@
 # JARVIS Agent System — Ownership and Integration Map
 
 **Status:** target architecture and current implementation audit, 2026-12-02  
-**Purpose:** make every supported user request enter one durable task pipeline and route to one specialist capability. This document does not claim that planned agents are already executable.
+**Purpose:** route supported requests through one durable task pipeline and one specialist capability. Planned agents are not presented as executable until their real executors and evidence paths exist.
 
 ## Product contract
 
-JARVIS is one Android assistant with one command/task orchestration path and specialist capabilities. A capability is considered executable only when all of the following exist: intent classification, a registered capability, a real executor, permission/approval policy, durable task state and idempotency, a truthful result/evidence contract, and automated tests on the integrated source SHA.
+A capability is executable only when intent classification, registry entry, real executor, permission/approval policy, durable state/idempotency, truthful evidence contract and integrated-SHA tests all exist. Unknown work returns `NOT_CONFIGURED` / `NOT_EXECUTED`, never success from a generated plan.
 
-Unknown or unconfigured work must return `NOT_CONFIGURED` / `NOT_EXECUTED`; it must never be reported as completed merely because a plan was generated.
+## Shared platform — single source of truth
 
-## Shared platform (single source of truth)
-
-- **Command router:** normalize typed and recognized Turkish speech into typed intents. Never accept raw package names, arbitrary URLs, or free-form external actions as privileged commands.
-- **Task orchestrator:** classify, build a plan, assign one capability, request plan review, enforce separate side-effect approval, claim execution once, persist status, handle cancellation/retry/recovery, and record evidence.
-- **Capability registry:** one ordered registry of intent capabilities and matching executors. Specialized matches must precede generic plan fallback.
-- **Permission and approval gate:** central policy plus platform-specific adapters. Plan acceptance is not approval for SMS, calls, uploads, purchases, account changes, deletion, or public posting.
-- **Durable state and idempotency:** one task database/repository; stable idempotency key forwarded to API/device boundaries; unknown external outcomes are reconciled before retry.
-- **Evidence/result contract:** status, summary, artifact references, source/provenance, error code, approval state, execution mode, cost and retry semantics. Success requires evidence appropriate to the capability.
-- **Memory/context:** one user-controlled local context interface. Specialists read only the minimum required context; credentials never enter task prompts, logs or repository files.
-- **Observability:** structured per-task timeline, agent/capability, permission decisions, attempts, evidence and safe error summaries.
+- **Command router:** normalize Turkish typed/recognized speech into typed intents; never accept raw package names, arbitrary URLs or free-form privileged actions.
+- **Task orchestrator:** classify, plan, route, request plan review, separately enforce side-effect approval, claim execution once, persist status/evidence, and handle cancel/retry/recovery.
+- **Capability registry:** one ordered registry; specialist matches precede generic plan fallback.
+- **Approval gate:** plan acceptance is not approval for SMS, calls, uploads, purchases, account changes, deletion or public posting.
+- **State/idempotency:** one task database/repository; stable keys at device/API boundaries; reconcile unknown outcomes before retry.
+- **Evidence contract:** status, summary, artifact/source references, error, approval state, execution mode, cost and retry semantics.
+- **Memory/context:** one user-controlled local interface; minimum necessary context; credentials never enter prompts, logs or source.
+- **Observability:** structured task timeline, capability, permission decisions, attempts, evidence and safe errors.
 
 ## Specialist ownership
 
 | Specialist | Responsibility | Owns / may edit | Must not own |
 |---|---|---|---|
-| Chief Orchestrator | Intent routing, task graph, delegation, state, shared contracts and acceptance | shared orchestration contracts, registry coordination, architecture docs | renderer internals, CI scripts, platform-specific side effects |
+| Chief Orchestrator | Intent routing, task graph, delegation, shared contracts, quality gate | shared orchestration contracts, registry coordination, architecture docs | renderer internals, CI scripts, platform-specific side effects |
 | Device Agent | App launch, contacts, SMS, calls, WhatsApp composition, SAF/files, Android permissions | Feature-owned device-access/device-actions packages and assigned task adapters | social publishing, renderer, generic CI |
-| Research Agent | Web research, claim/source verification, provenance, summaries | assigned research capability package and tests | device actions, social publishing, renderer internals |
-| Creative / Shorts Agent | Script, sourced visuals, attribution, TTS, MP4/SRT/cover generation | `features/video-mvp/**` renderer/story/narration/assets and tests | task engine, player UI, device access, CI |
-| Social Publishing Agent | Drafts, calendar, official OAuth/API adapters, upload reconciliation, analytics | separately assigned social package and tests | public publishing without per-post approval; Shorts renderer |
-| Commerce Agent | Product/catalog/supplier/store workflow and order preparation | separately assigned commerce package and tests | purchase, payment, order submission or account changes without explicit approval |
-| Marketing Agent | Campaign strategy, audience insights, creative variants, measurement and optimization proposals | separately assigned marketing package and tests | campaign launch, paid promotion, budget/bid changes without explicit approval |
-| Infrastructure / QA Agent | CI, generic patch runner, release gates, test evidence | `.github/workflows/**`, `ci/**`, generic scripts and security tests | product behavior and feature-specific business logic |
+| Research Agent | Web research, source/claim verification, provenance, summaries | assigned research capability package and tests | device actions, social publishing, renderer |
+| Creative / Shorts Agent | Script, sourced visuals, attribution, TTS, MP4/SRT/cover | `features/video-mvp/**` | task engine, player UI, device access, CI |
+| Social Publishing Agent | Drafts, calendar, official OAuth/API adapters, upload reconciliation, analytics | separately assigned social package and tests | renderer; public posting without per-post approval |
+| Commerce Agent | Product/catalog/supplier/store workflow and order preparation | separately assigned commerce package and tests | purchase/payment/order/account mutation without approval |
+| Marketing Agent | Campaign strategy, audience insights, creative variants, measurement | separately assigned marketing package and tests | campaign launch, paid promotion or budget/bid changes without approval |
+| Infrastructure / QA Agent | CI, generic patch runner, release gates, independent tests | `.github/workflows/**`, `ci/**`, generic scripts/security tests | product behavior/business logic |
 
-Specialists are logical agents/capabilities behind the shared orchestrator, not independent apps with duplicate schedulers or databases.
+Specialists are capabilities behind the shared orchestrator, not independent apps with duplicate schedulers or databases.
 
-## Current implementation truth
+## Current implementation truth (PR #235 candidate; exact-SHA CI pending)
 
-| Capability | Existing code evidence | Current status |
+| Capability | Evidence | Status |
 |---|---|---|
-| Local task persistence, plan review, idempotency, safe interruption | `features/task-engine/**` | Implemented foundation |
-| Generic fallback | `LocalPlanPreviewCapability` | Planning only; not an executor |
-| Video generation | `VideoStoryTaskCapability` + `VideoStoryTaskExecutor` | Local render path exists for supported researched packs; no automatic social upload |
-| App launch | `AppLaunchDispatcher` / Android platform; task adapter proposed in PR #234 | Existing dispatcher; task-registry integration pending exact-SHA CI |
-| SMS, call, WhatsApp composition | `DeviceActionCoordinator` | Existing direct device-action flow; not yet unified as task-engine executors |
-| SAF/files | `StorageAccessPanel` and related Feature code | UI/implementation exists; Android 13/14 instrumentation failures remain |
-| Research agent | no registered task executor evidenced | Not configured |
-| Social publishing | renderer has share handoff only; no verified OAuth/upload executor evidenced | Not configured |
-| Commerce agent | no registered task executor evidenced | Not configured |
-| Marketing agent | no registered task executor evidenced | Not configured |
+| Task persistence, plan review, idempotency, safe interruption | `features/task-engine/**` | Foundation implemented |
+| Generic fallback | `LocalPlanPreviewCapability` | Planning only; no executor |
+| Video generation | `VideoStoryTaskCapability` + `VideoStoryTaskExecutor` | Local render path for supported story packs; no automatic upload |
+| App launch | `AppLaunchTaskCapability`, `AppLaunchTaskExecutor`, `AndroidAppLaunchTaskPort`, registered in `JarvisTaskRepository.createDefaultRegistry` | Implemented in PR #235; CI pending; Android acceptance pending |
+| SMS/call/WhatsApp composition | `DeviceActionCoordinator` | Existing direct device-action flow; not yet unified as task executors |
+| SAF/files | `StorageAccessPanel` and Feature code | Exists; API 33/34 instrumentation failures remain unresolved |
+| Research | no registered task executor evidenced | Not configured |
+| Social publishing | share handoff only; no verified OAuth/upload executor | Not configured |
+| Commerce | no registered task executor evidenced | Not configured |
+| Marketing | no registered task executor evidenced | Not configured |
 
 ## Integration rules
 
-1. Keep one task repository, one registry and one execution-result contract.
-2. Add one specialist capability and executor at a time; do not make a generic fallback appear successful.
-3. Keep source ownership: Shorts owns renderer/story; Feature owns device/task/player; Infrastructure owns CI/generic scripts.
-4. A feature branch must descend from the latest integrated candidate; no sibling feature PR is treated as integrated.
-5. CI and instrumentation results count only for the exact source SHA tested.
-6. Keep PRs Draft until code review, Debug/Release/JVM, API 33/34 instrumentation, APK integrity and required artifact inspection pass.
+1. One task repository, registry and execution-result contract.
+2. Add one specialist capability/executor at a time; generic fallback must not report execution success.
+3. Preserve source ownership: Shorts owns renderer/story; Feature owns device/task/player; Infrastructure owns CI/generic scripts.
+4. Every candidate descends from the latest integrated branch; no sibling PR is considered integrated.
+5. CI counts only for the exact source SHA tested.
+6. Keep PRs Draft until review, Debug/Release/JVM, API 33/34 instrumentation, APK integrity and artifact inspection pass.
 7. Physical TECNO Spark 20 Pro / Android 13 acceptance is a separate manual gate.
-8. Real communication, deletion, purchases, account changes and public posting require explicit action-specific approval.
+8. Communications, deletion, purchases, account changes and public posting require action-specific approval.
 
 ## Ordered delivery sequence
 
-1. Stabilize the integration chain and fix SAF/video-player instrumentation failures without weakening tests.
-2. Finish the app-launch task adapter and prove it through the production task registry.
-3. Adapt existing SMS/call/WhatsApp flows into task executors while preserving exact-recipient/message preview and confirmation gates.
+1. Fix SAF and video-player instrumentation failures without weakening tests.
+2. Validate PR #235 app-launch adapter through the production registry on the exact CI SHA.
+3. Adapt SMS/call/WhatsApp flows into task executors, preserving exact-recipient/message preview and confirmation.
 4. Unify SAF file operations under scoped-URI and destructive-confirmation policies.
-5. Add research capability with source-backed evidence and offline/error handling.
-6. Add creative pipeline task contracts; preserve the existing renderer as the single rendering implementation.
-7. Add social draft/preflight first, then official OAuth upload adapters and unknown-outcome reconciliation; publication remains per-post approval gated.
+5. Add source-backed research capability with provenance and offline/error handling.
+6. Add creative task contracts while retaining the existing renderer as the only rendering implementation.
+7. Add social draft/preflight, then official OAuth upload adapters and unknown-outcome reconciliation; publication remains per-post approval gated.
 8. Add commerce and marketing as separate capability packages with transaction/spend approval gates.
-9. Run full release gates on one exact integration SHA and complete physical-device acceptance.
+9. Pass all release gates on one exact integration SHA and complete physical-device acceptance.
 
 ## Acceptance definition
 
-A request is not "done" because an agent wrote a plan. It is done only when the correct capability was selected, the real executor ran, its output was verified, the result and evidence were persisted, permission/approval requirements were honored, and the relevant automated and device tests passed.
+A request is complete only when the correct capability is selected, the real executor runs, output is verified, result/evidence is persisted, permission/approval rules are honored, and relevant automated/device tests pass.
