@@ -1,14 +1,10 @@
 #!/usr/bin/env bash
 # Open Jarvis launch smoke test (issue #3).
 #
-# Runs on an Android 13 (API 33) emulator inside CI:
-#   A) cold launch on a fresh install, process must stay alive 20s with no
-#      FATAL EXCEPTION in the logcat crash buffer;
-#   B) launch with a legacy graphify.db (schema user_version=1) planted in the
-#      app data dir — the exact upgraded-device state that crashed Open Jarvis
-#      with "A migration from 1 to 3 was required but not found" — the app must
-#      stay alive and the database must be backed up as graphify.db.unmigratable-*;
-#   C) instrumented tests: full Room recovery end-to-end + analysis engine.
+# Runs on API 33/34 emulators:
+#   A) genuinely fresh install; process remains alive for 20s;
+#   B) launch with a legacy graphify.db (schema user_version=1);
+#   C) run the instrumentation suite.
 set -euo pipefail
 
 APP_PKG="com.openjarvis"
@@ -23,9 +19,14 @@ case "$API_LEVEL" in
   *) fail "unexpected emulator API level: $API_LEVEL (expected 33 or 34)" ;;
 esac
 
-# No adb root: use run-as on the debuggable test package for private test data.
-adb install -r "$APP_APK" >/dev/null || fail "app APK install failed"
-adb shell pm clear "$APP_PKG" >/dev/null
+# Do not race an asynchronous package-data clear against the first launch.
+# The previous sequence installed, started clearing app data, then launched
+# immediately; ActivityManager could still be processing clearApplicationUserData
+# and kill the just-started launcher. Uninstall is synchronous and guarantees
+# that Scenario A is a real first install with no pending clear operation.
+adb shell am force-stop "$APP_PKG" >/dev/null 2>&1 || true
+adb uninstall "$APP_PKG" >/dev/null 2>&1 || true
+adb install "$APP_APK" >/dev/null || fail "app APK fresh install failed"
 
 logcat_scan() {
   local label="$1"
@@ -52,7 +53,7 @@ launch_and_verify() {
   logcat_scan "$label"
 }
 
-echo "=== Scenario A: cold launch on a fresh install ==="
+echo "=== Scenario A: cold launch on a genuinely fresh install ==="
 adb logcat -c >/dev/null 2>&1 || true
 launch_and_verify "fresh-launch"
 
@@ -68,10 +69,11 @@ adb shell am start -n "$LAUNCHER" >/dev/null
 sleep 20
 pid="$(adb shell pidof "$APP_PKG" | tr -d '\r' || true)"
 if [ -z "$pid" ]; then
+  adb logcat -d > logcat-full.txt 2>/dev/null || true
   fail "legacy-db: launcher process died within 20s"
 fi
 echo "legacy-db: launcher process alive (pid=$pid) after 20s"
-adb exec-out screencap -p > "screen-legacy-db.png" 2>/dev/null || true
+adb exec-out screencap -p > screen-legacy-db.png 2>/dev/null || true
 logcat_scan "legacy-db"
 adb shell run-as "$APP_PKG" ls databases | tr -d '\r' > databases.txt
 cat databases.txt
@@ -80,7 +82,7 @@ if ! grep -q "graphify.db.unmigratable-" databases.txt; then
 fi
 echo "legacy-db: recovery backup created, app stayed alive"
 
-echo "=== Scenario C: instrumented tests (Room recovery end-to-end + analysis engine) ==="
+echo "=== Scenario C: instrumentation tests ==="
 adb install -r "$TEST_APK" >/dev/null || fail "test APK install failed"
 adb shell am instrument -w "$APP_PKG.test/androidx.test.runner.AndroidJUnitRunner" | tee instrumented.log
 if ! grep -q "OK (" instrumented.log; then
@@ -90,4 +92,4 @@ if grep -q "FAILURES" instrumented.log; then
   fail "instrumented tests reported FAILURES"
 fi
 
-echo "SMOKE-OK: fresh launch, legacy-database launch and instrumented tests all passed"
+echo "SMOKE-OK: fresh launch, legacy-database launch and instrumentation all passed"
