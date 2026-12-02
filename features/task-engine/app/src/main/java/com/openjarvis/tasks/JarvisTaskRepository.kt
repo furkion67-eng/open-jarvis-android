@@ -265,8 +265,15 @@ class JarvisTaskRepository(
         /** The production repository and end-to-end tests share this exact capability/executor registration. */
         internal fun createDefaultRegistry(context: Context): JarvisTaskCapabilityRegistry =
             JarvisTaskCapabilityRegistry(
-                capabilities = listOf(VideoStoryTaskCapability(), LocalPlanPreviewCapability()),
-                executors = listOf(VideoStoryTaskExecutor(context.applicationContext))
+                capabilities = listOf(
+                    AppLaunchTaskCapability(),
+                    VideoStoryTaskCapability(),
+                    LocalPlanPreviewCapability()
+                ),
+                executors = listOf(
+                    AppLaunchTaskExecutor(AndroidAppLaunchTaskPort(context.applicationContext)),
+                    VideoStoryTaskExecutor(context.applicationContext)
+                )
             )
 
         internal fun createWithRegistry(
