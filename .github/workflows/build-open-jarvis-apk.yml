@@ -3,7 +3,7 @@ name: Build Open Jarvis APK
 on:
   workflow_dispatch:
   push:
-    branches: [ main, "feature/approval-toggle", "feature/saf-delete-dialog-20261202" ]
+    branches: [ main, "feature/approval-toggle", "feature/saf-delete-dialog-20261202", "infra/ci-all-pr-targets-saf-push-20261203" ]
   pull_request:
     branches: [ "**" ]
 
