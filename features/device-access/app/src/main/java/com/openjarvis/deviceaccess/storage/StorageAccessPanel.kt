@@ -589,33 +589,55 @@ private fun StorageAccessPanelContent(
             }
 
             selectedForDeletion?.let { entry ->
-                Text("Silinecek dosya: " + entry.name, color = MaterialTheme.colorScheme.error)
-                OutlinedTextField(
-                    value = typedDeleteName,
-                    onValueChange = { typedDeleteName = it },
-                    label = { Text("Onaylamak için dosya adını aynen yaz") },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth()
-                )
-                Button(
-                    enabled = typedDeleteName == entry.name,
-                    onClick = {
-                        scope.launch {
-                            try {
-                                withContext(Dispatchers.IO) {
-                                                                        val confirmation = gateway.confirmDeletion(entry.uri, typedDeleteName)
-                                    gateway.delete(entry.uri, confirmation)
+                AlertDialog(
+                    onDismissRequest = { if (!mutationInProgress) selectedForDeletion = null },
+                    title = { Text("Silme onayı") },
+                    text = {
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Text("Silinecek dosya: " + entry.name, color = MaterialTheme.colorScheme.error)
+                            OutlinedTextField(
+                                value = typedDeleteName,
+                                onValueChange = { typedDeleteName = it },
+                                label = { Text("Onaylamak için dosya adını aynen yaz") },
+                                singleLine = true,
+                                modifier = Modifier.fillMaxWidth()
+                            )
+                        }
+                    },
+                    confirmButton = {
+                        Button(
+                            enabled = !mutationInProgress && typedDeleteName == entry.name,
+                            onClick = {
+                                mutationInProgress = true
+                                scope.launch {
+                                    try {
+                                        withContext(Dispatchers.IO) {
+                                            val confirmation = gateway.confirmDeletion(entry.uri, typedDeleteName)
+                                            gateway.delete(entry.uri, confirmation)
+                                        }
+                                        selectedForDeletion = null
+                                        typedDeleteName = ""
+                                        status = "Dosya silindi."
+                                        refreshKey++
+                                    } catch (error: Exception) {
+                                        status = "Dosya silinemedi: " + (error.message ?: "işlem başarısız")
+                                    } finally {
+                                        mutationInProgress = false
+                                    }
                                 }
+                            }
+                        ) { Text("Onayla ve sil") }
+                    },
+                    dismissButton = {
+                        TextButton(
+                            enabled = !mutationInProgress,
+                            onClick = {
                                 selectedForDeletion = null
                                 typedDeleteName = ""
-                                status = "Dosya silindi."
-                                refreshKey++
-                            } catch (error: Exception) {
-                                status = "Dosya silinemedi: " + (error.message ?: "işlem başarısız")
                             }
-                        }
+                        ) { Text("Vazgeç") }
                     }
-                ) { Text("Onayla ve sil") }
+                )
             }
         }
     }
