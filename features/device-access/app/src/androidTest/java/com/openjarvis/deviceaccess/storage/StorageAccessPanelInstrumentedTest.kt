@@ -81,7 +81,7 @@ class StorageAccessPanelInstrumentedTest {
             registry.lastGrantedTreeUri() == tree && launchedIntents.isEmpty()
         }
         composeRule.waitUntil(5_000) {
-            runCatching { composeRule.onNodeWithText("report.txt", substring = true).assertExists() }.isSuccess
+            runCatching { composeRule.onNodeWithText("📄 report.txt", substring = false).assertExists() }.isSuccess
         }
         assertEquals(listOf(tree), registry.grantedTreeUris())
 
@@ -90,7 +90,7 @@ class StorageAccessPanelInstrumentedTest {
         composeRule.onNodeWithText("hidden.log", substring = true).assertDoesNotExist()
         composeRule.onNodeWithText("Bu klasörde dosya ara").performTextClearance()
 
-        composeRule.onNodeWithText("report.txt", substring = true).performClick()
+        composeRule.onNodeWithText("📄 report.txt", substring = false).performClick()
         assertEquals(1, launchedIntents.size)
         val openIntent = launchedIntents.last()
         assertEquals(Intent.ACTION_VIEW, openIntent.action)
@@ -158,10 +158,10 @@ class StorageAccessPanelInstrumentedTest {
         composeRule.setContent { StorageAccessPanelForTest(testHooks = hooks) }
         composeRule.onNodeWithText("Klasör seç").performClick()
         composeRule.waitUntil(5_000) {
-            runCatching { composeRule.onNodeWithText("report.txt", substring = true).assertExists() }.isSuccess
+            runCatching { composeRule.onNodeWithText("📄 report.txt", substring = false).assertExists() }.isSuccess
         }
 
-        composeRule.onNodeWithText("Silme onayı").performClick()
+        composeRule.onNodeWithText("Silme onayı", substring = false).performClick()
         composeRule.onNodeWithText("Silinecek dosya: report.txt").assertExists()
         val confirm = composeRule.onNodeWithText("Onayla ve sil")
         confirm.assertIsNotEnabled()
