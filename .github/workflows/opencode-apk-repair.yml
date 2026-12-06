@@ -6,6 +6,9 @@ on:
   schedule:
     - cron: "*/15 * * * *"
   workflow_dispatch:
+  push:
+    branches:
+      - infra/fix-opencode-model-resolution-20261205
 
 permissions:
   contents: write
@@ -18,8 +21,37 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  model-preflight:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: read
+      actions: read
+    steps:
+      - name: Checkout exact candidate branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Verify selected OpenCode model without repository write access
+        uses: anomalyco/opencode/github@latest
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        with:
+          model: opencode/deepseek-v4.1-flash-free
+          use_github_token: true
+          prompt: |
+            This is a READ-ONLY model-resolution preflight for Open Jarvis.
+            Respond with the exact marker MODEL_PREFLIGHT_OK, then one short sentence
+            confirming you can read this prompt and the checked-out repository.
+            Do not edit files, run git commit/push, create branches or pull requests,
+            comment on issues, send messages, or perform any external side effect.
+            If the model cannot answer, fail visibly. Do not select another model.
+
   develop:
-    if: github.event_name != 'issue_comment' || contains(github.event.comment.body, '/opencode') || contains(github.event.comment.body, '/oc')
+    if: github.event_name != 'push' && (github.event_name != 'issue_comment' || contains(github.event.comment.body, '/opencode') || contains(github.event.comment.body, '/oc'))
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
