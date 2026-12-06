@@ -579,7 +579,7 @@ class VideoArtifactPlayerInstrumentedTest {
                 SystemClock.sleep(100)
                 continue
             }
-            val matches = root.findAccessibilityNodeInfosByText(text).orEmpty()
+            val matches = visibleAccessibilityNodesContaining(root, text)
             for (match in matches) {
                 var clickable: AccessibilityNodeInfo? = match
                 while (clickable != null && !clickable.isClickable) {
@@ -596,6 +596,30 @@ class VideoArtifactPlayerInstrumentedTest {
             }
         }
         throw AssertionError("Could not find and click enabled Compose control: " + text)
+    }
+
+    /**
+     * Compose merges TextButton labels into accessibility nodes differently across API 33/34.
+     * UiAutomation's findAccessibilityNodeInfosByText can omit visible merged descendants;
+     * walk the sealed active-window tree and match the visible label/content description instead.
+     */
+    private fun visibleAccessibilityNodesContaining(
+        root: AccessibilityNodeInfo?,
+        text: String
+    ): List<AccessibilityNodeInfo> {
+        if (root == null) return emptyList()
+        val matches = mutableListOf<AccessibilityNodeInfo>()
+        fun visit(node: AccessibilityNodeInfo?) {
+            if (node == null) return
+            if (node.isVisibleToUser && (
+                    node.text?.toString()?.contains(text, ignoreCase = false) == true ||
+                        node.contentDescription?.toString()?.contains(text, ignoreCase = false) == true
+                    )
+            ) matches += node
+            for (index in 0 until node.childCount) visit(node.getChild(index))
+        }
+        visit(root)
+        return matches
     }
 
     private fun scrollForward(root: AccessibilityNodeInfo?): Boolean {
