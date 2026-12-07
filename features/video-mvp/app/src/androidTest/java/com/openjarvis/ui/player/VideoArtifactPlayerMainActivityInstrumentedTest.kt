@@ -480,7 +480,7 @@ class VideoArtifactPlayerMainActivityInstrumentedTest {
         val deadline = SystemClock.elapsedRealtime() + timeoutMs
         while (SystemClock.elapsedRealtime() < deadline) {
             val root = instrumentation.uiAutomation.rootInActiveWindow
-            val nodes = root?.findAccessibilityNodeInfosByText(text).orEmpty()
+            val nodes = visibleAccessibilityNodesContaining(root, text)
             for (node in nodes) {
                 if (!node.isVisibleToUser) continue
                 var clickable: AccessibilityNodeInfo? = node
