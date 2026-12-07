@@ -8,6 +8,7 @@ import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
 import androidx.test.platform.app.InstrumentationRegistry
@@ -161,7 +162,12 @@ class StorageAccessPanelInstrumentedTest {
             runCatching { composeRule.onNodeWithText("📄 report.txt", substring = false).assertExists() }.isSuccess
         }
 
-        composeRule.onNodeWithText("Silme onayı", substring = false).performClick()
+        val deleteAction = composeRule.onNodeWithText("Silme onayı", substring = false)
+        deleteAction.performScrollTo()
+        deleteAction.performClick()
+        composeRule.waitUntil(5_000) {
+            runCatching { composeRule.onNodeWithText("Silinecek dosya: report.txt").assertExists() }.isSuccess
+        }
         composeRule.onNodeWithText("Silinecek dosya: report.txt").assertExists()
         val confirm = composeRule.onNodeWithText("Onayla ve sil")
         confirm.assertIsNotEnabled()
