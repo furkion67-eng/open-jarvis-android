@@ -1,6 +1,10 @@
 name: OpenCode autonomous JARVIS developer
 
 on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - .github/workflows/opencode-apk-repair.yml
   issue_comment:
     types: [created]
   schedule:
@@ -68,7 +72,6 @@ jobs:
       - name: Run autonomous development agent
         uses: anomalyco/opencode/github@latest
         env:
-          GOOGLE_GENERATIVE_AI_API_KEY: ${{ secrets.GOOGLE_GENERATIVE_AI_API_KEY }}
           GITHUB_TOKEN: ${{ github.token }}
         with:
           model: opencode/deepseek-v4.1-flash-free
