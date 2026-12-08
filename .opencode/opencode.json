@@ -3,7 +3,12 @@
   "permissions": [
     {
       "action": "external_directory",
-      "resource": "/tmp/zipsrc/*",
+      "resource": "/tmp/zip-src/*",
+      "effect": "allow"
+    },
+    {
+      "action": "external_directory",
+      "resource": "/tmp/diag/*",
       "effect": "allow"
     }
   ]
