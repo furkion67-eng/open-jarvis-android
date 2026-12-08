@@ -3,7 +3,7 @@ name: Build Open Jarvis APK
 on:
   workflow_dispatch:
   push:
-    branches: [ main, "feature/approval-toggle" ]
+    branches: [ main, "feature/approval-toggle", "infra/smoke-clear-order-evidence-20261208" ]
   pull_request:
     branches: [ main ]
 
