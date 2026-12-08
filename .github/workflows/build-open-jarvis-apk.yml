@@ -3,7 +3,7 @@ name: Build Open Jarvis APK
 on:
   workflow_dispatch:
   push:
-    branches: [ main, "feature/approval-toggle" ]
+    branches: [ main, "feature/approval-toggle", "infra/smoke-clear-order-evidence-20261208" ]
   pull_request:
     branches: [ main ]
 
@@ -29,8 +29,6 @@ jobs:
           test -d "$PROJECT_DIR/app"
           echo "project_dir=$PROJECT_DIR" >> "$GITHUB_OUTPUT"
           echo "Project directory: $PROJECT_DIR"
-          # Fix the launcher component: MainActivity is in com.openjarvis.ui,
-          # while the Gradle namespace/applicationId is com.openjarvis.
           python3 - "$PROJECT_DIR/app/src/main/AndroidManifest.xml" <<'PY'
           import pathlib, sys
           p = pathlib.Path(sys.argv[1])
@@ -40,8 +38,6 @@ jobs:
           p.write_text(s)
           PY
           python3 scripts/repair_sources.py "$PROJECT_DIR"
-          # Avoid constructing AgentCore during launcher startup: it eagerly opens
-          # encrypted provider preferences and is not used by MainActivity's dashboard.
           python3 - "$PROJECT_DIR/app/src/main/java/com/openjarvis/ui/MainActivity.kt" <<'PY'
           import pathlib, sys
           p = pathlib.Path(sys.argv[1])
@@ -51,8 +47,6 @@ jobs:
           s = s.replace('    private lateinit var agentCore: AgentCore\n', '')
           s = s.replace('        agentCore = AgentCore(this)\n', '')
           s = s.replace('                val agentState by agentCore.state.collectAsState()\n', '')
-          # Defer Room repository construction into a guarded Compose state.
-          # A database initialization exception must not terminate MainActivity.
           s = s.replace('    private lateinit var graphifyRepo: GraphifyRepository\n', '')
           s = s.replace('        graphifyRepo = GraphifyRepository(this)\n', '')
           s = s.replace(
@@ -63,27 +57,24 @@ jobs:
               '                        graphifyRepo = graphifyRepo,\n',
               '                        graphifyRepo = graphifyRepoResult.getOrThrow(),\n'
           )
-          # If repository creation fails, show a recoverable diagnostic screen.
           s = s.replace(
               '                } else {\n                    DashboardScreen(',
-              '''                } else if (graphifyRepoResult.isFailure) {
+              """                } else if (graphifyRepoResult.isFailure) {
                       androidx.compose.material3.Surface(modifier = Modifier.fillMaxSize()) {
                           androidx.compose.material3.Text(
-                              text = "Open Jarvis could not initialize local storage.\\n" +
+                              text = "Open Jarvis could not initialize local storage.\n" +
                                   (graphifyRepoResult.exceptionOrNull()?.message ?: "Unknown startup error"),
                               modifier = Modifier.padding(24.dp)
                           )
                       }
                   } else {
-                      DashboardScreen('''
+                      DashboardScreen("""
           )
           p.write_text(s)
-          # Keep the launcher/dashboard alive if the local Room database cannot
-          # be opened (for example, an older on-device schema or corrupt DB).
           dashboard = p.parent / "dashboard" / "DashboardScreen.kt"
           ds = dashboard.read_text()
           ds = ds.replace(
-              "        recentTasks = graphifyRepo.getRecentTasks(10)\\n        mostUsedApps = graphifyRepo.getMostUsedApps(4)",
+              "        recentTasks = graphifyRepo.getRecentTasks(10)\n        mostUsedApps = graphifyRepo.getMostUsedApps(4)",
               """        try {
                   recentTasks = graphifyRepo.getRecentTasks(10)
                   mostUsedApps = graphifyRepo.getMostUsedApps(4)
@@ -272,4 +263,3 @@ jobs:
             databases.txt
           if-no-files-found: warn
           retention-days: 7
-
