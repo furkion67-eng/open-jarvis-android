@@ -19,7 +19,7 @@ concurrency:
 
 jobs:
   develop:
-    if: github.event_name != 'issue_comment' || contains(github.event.comment.body, '/opencode') || contains(github.event.comment.body, '/oc')
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'issue_comment' && (contains(github.event.comment.body, '/opencode') || contains(github.event.comment.body, '/oc')) && !contains(github.event.comment.body, '/model-preflight'))
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:

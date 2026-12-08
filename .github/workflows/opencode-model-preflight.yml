@@ -1,0 +1,37 @@
+name: OpenCode model preflight (read-only)
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: read
+  pull-requests: read
+  issues: read
+  actions: read
+
+jobs:
+  model-preflight:
+    if: github.event.issue.pull_request != null && contains(github.event.comment.body, '/model-preflight')
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Checkout exact PR head
+        uses: actions/checkout@v4
+        with:
+          ref: refs/pull/${{ github.event.issue.number }}/head
+          fetch-depth: 1
+      - name: Verify selected OpenCode model without repository write access
+        uses: anomalyco/opencode/github@latest
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        with:
+          model: opencode/deepseek-v4.1-flash-free
+          use_github_token: true
+          prompt: |
+            This is a READ-ONLY model-resolution preflight for Open Jarvis.
+            Respond with the exact marker MODEL_PREFLIGHT_OK, then one short sentence
+            confirming you can read this prompt and the checked-out repository.
+            Do not edit files, run git commit/push, create branches or pull requests,
+            comment on issues, send messages, or perform any external side effect.
+            If the model cannot answer, fail visibly. Do not select another model.
