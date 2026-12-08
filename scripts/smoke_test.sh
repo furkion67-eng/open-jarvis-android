@@ -1,26 +1,34 @@
 #!/usr/bin/env bash
 # Open Jarvis launch smoke test (issue #3).
-#
-# Runs on an Android 13 (API 33) emulator inside CI:
-#   A) cold launch on a fresh install, process must stay alive 20s with no
-#      FATAL EXCEPTION in the logcat crash buffer;
-#   B) launch with a legacy graphify.db (schema user_version=1) planted in the
-#      app data dir — the exact upgraded-device state that crashed Open Jarvis
-#      with "A migration from 1 to 3 was required but not found" — the app must
-#      stay alive and the database must be backed up as graphify.db.unmigratable-*;
-#   C) instrumented tests: full Room recovery end-to-end + analysis engine.
+# Fresh-install and legacy-database launch checks plus Room recovery tests.
 set -euo pipefail
 
 APP_PKG="com.openjarvis"
 LAUNCHER="com.openjarvis/.ui.MainActivity"
 
 fail() { echo "SMOKE-FAIL: $1"; exit 1; }
+step() { printf '[SMOKE %s] %s\n' "$(date -u +%Y-%m-%dT%H:%M:%S.%3NZ)" "$*"; }
 
 adb wait-for-device
 adb root >/dev/null 2>&1 || true
 
+step "install APK"
 adb install -r "$APP_APK" >/dev/null || fail "app APK install failed"
-adb shell pm clear "$APP_PKG" >/dev/null
+
+# Package installation/update can leave a process running on some emulator
+# images. Stop it explicitly before clearing data; clearing a live process
+# would make the subsequent liveness check ambiguous.
+step "force-stop before fresh-data reset"
+adb shell am force-stop "$APP_PKG" || fail "force-stop before pm clear failed"
+step "clear application data"
+adb shell pm clear "$APP_PKG" | tee pm-clear.txt
+grep -q "Success" pm-clear.txt || fail "pm clear did not report Success"
+
+step "assert process absent after clear"
+pid_after_clear="$(adb shell pidof "$APP_PKG" | tr -d '\r' || true)"
+if [ -n "$pid_after_clear" ]; then
+  fail "process still present immediately after pm clear (pid=$pid_after_clear)"
+fi
 
 logcat_scan() {
   local label="$1"
@@ -34,7 +42,8 @@ logcat_scan() {
 
 launch_and_verify() {
   local label="$1"
-  adb shell am start -n "$LAUNCHER" >/dev/null
+  step "$label: am start"
+  adb shell am start -W -n "$LAUNCHER" | tee "am-start-$label.txt"
   sleep 20
   local pid
   pid="$(adb shell pidof "$APP_PKG" | tr -d '\r' || true)"
@@ -43,7 +52,7 @@ launch_and_verify() {
     fail "$label: launcher process died within 20s"
   fi
   echo "$label: launcher process alive (pid=$pid) after 20s"
-  adb exec-out screencap -p > "screen-${label}.png" 2>/dev/null || true
+  adb exec-out screencap -p > "screen-$label.png" 2>/dev/null || true
   logcat_scan "$label"
 }
 
@@ -52,6 +61,7 @@ adb logcat -c >/dev/null 2>&1 || true
 launch_and_verify "fresh-launch"
 
 echo "=== Scenario B: launch with legacy graphify.db (issue #3 device state) ==="
+step "legacy-db: force-stop"
 adb shell am force-stop "$APP_PKG"
 adb logcat -c >/dev/null 2>&1 || true
 sqlite3 legacy.db "CREATE TABLE legacy_marker (id INTEGER PRIMARY KEY); PRAGMA user_version=1;"
@@ -59,15 +69,7 @@ adb push legacy.db /data/local/tmp/legacy.db >/dev/null
 adb shell chmod 644 /data/local/tmp/legacy.db
 adb shell run-as "$APP_PKG" mkdir -p databases
 adb shell run-as "$APP_PKG" cp /data/local/tmp/legacy.db databases/graphify.db
-adb shell am start -n "$LAUNCHER" >/dev/null
-sleep 20
-pid="$(adb shell pidof "$APP_PKG" | tr -d '\r' || true)"
-if [ -z "$pid" ]; then
-  fail "legacy-db: launcher process died within 20s"
-fi
-echo "legacy-db: launcher process alive (pid=$pid) after 20s"
-adb exec-out screencap -p > "screen-legacy-db.png" 2>/dev/null || true
-logcat_scan "legacy-db"
+launch_and_verify "legacy-db"
 adb shell run-as "$APP_PKG" ls databases | tr -d '\r' > databases.txt
 cat databases.txt
 if ! grep -q "graphify.db.unmigratable-" databases.txt; then
