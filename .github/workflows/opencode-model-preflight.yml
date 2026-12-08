@@ -1,10 +1,8 @@
 name: OpenCode model preflight (read-only)
 
 on:
-  push:
-    branches:
-      - infra/fix-opencode-model-resolution-20261205
-  workflow_dispatch:
+  issue_comment:
+    types: [created]
 
 permissions:
   contents: read
@@ -14,12 +12,14 @@ permissions:
 
 jobs:
   model-preflight:
+    if: github.event.issue.pull_request != null && contains(github.event.comment.body, '/model-preflight')
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
-      - name: Checkout exact candidate branch
+      - name: Checkout exact PR head
         uses: actions/checkout@v4
         with:
+          ref: refs/pull/${{ github.event.issue.number }}/head
           fetch-depth: 1
       - name: Verify selected OpenCode model without repository write access
         uses: anomalyco/opencode/github@latest
