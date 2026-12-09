@@ -595,7 +595,37 @@ class VideoArtifactPlayerInstrumentedTest {
                 SystemClock.sleep(100)
             }
         }
-        throw AssertionError("Could not find and click enabled Compose control: " + text)
+        throw AssertionError(
+            "Could not find and click enabled Compose control: " + text +
+                "\nVisible accessibility tree (text/description, class, clickable, enabled, bounds):\n" +
+                visibleAccessibilityTreeSnapshot(instrumentation.uiAutomation.rootInActiveWindow)
+        )
+    }
+
+    /**
+     * Bounded failure-only diagnostics. This records exposed Compose semantics without changing
+     * the click target, enabled requirement, or playback assertions.
+     */
+    private fun visibleAccessibilityTreeSnapshot(root: AccessibilityNodeInfo?): String {
+        if (root == null) return "<no active accessibility root>"
+        val lines = mutableListOf<String>()
+        fun visit(node: AccessibilityNodeInfo?, depth: Int) {
+            if (node == null || lines.size >= 120 || depth > 24) return
+            if (node.isVisibleToUser) {
+                val textValue = node.text?.toString().orEmpty().take(100)
+                val description = node.contentDescription?.toString().orEmpty().take(100)
+                val bounds = android.graphics.Rect().also(node::getBoundsInScreen)
+                lines += "  ".repeat(depth.coerceAtMost(12)) +
+                    "text=[$textValue] desc=[$description] class=${node.className} " +
+                    "clickable=${node.isClickable} enabled=${node.isEnabled} bounds=$bounds"
+            }
+            for (index in 0 until node.childCount) {
+                if (lines.size >= 120) break
+                visit(node.getChild(index), depth + 1)
+            }
+        }
+        visit(root, 0)
+        return lines.joinToString("\n").ifEmpty { "<no visible nodes>" }
     }
 
     /**
