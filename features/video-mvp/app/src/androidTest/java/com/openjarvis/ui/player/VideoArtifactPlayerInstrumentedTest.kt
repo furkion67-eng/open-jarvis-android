@@ -609,6 +609,7 @@ class VideoArtifactPlayerInstrumentedTest {
     private fun visibleAccessibilityTreeSnapshot(root: AccessibilityNodeInfo?): String {
         if (root == null) return "<no active accessibility root>"
         val lines = mutableListOf<String>()
+        lines += "root package=${root.packageName} class=${root.className} windowId=${root.windowId} children=${root.childCount}"
         fun visit(node: AccessibilityNodeInfo?, depth: Int) {
             if (node == null || lines.size >= 120 || depth > 24) return
             if (node.isVisibleToUser) {
