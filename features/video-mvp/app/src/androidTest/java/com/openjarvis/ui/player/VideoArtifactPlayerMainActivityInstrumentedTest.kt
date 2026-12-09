@@ -427,17 +427,17 @@ class VideoArtifactPlayerMainActivityInstrumentedTest {
         val deadline = SystemClock.elapsedRealtime() + timeoutMs
         while (SystemClock.elapsedRealtime() < deadline) {
             val root = activityRoot(instrumentation, activity)
-            val archiveHeader = root?.findAccessibilityNodeInfosByText("JARVIS video arşivi")
-                .orEmpty()
+            val archiveHeader = visibleAccessibilityNodesContaining(root, "JARVIS video arşivi")
                 .filter { it.isVisibleToUser }
                 .maxByOrNull { node -> Rect().also(node::getBoundsInScreen).bottom }
             if (root != null && archiveHeader != null) {
                 val headerBounds = Rect().also(archiveHeader::getBoundsInScreen)
-                val archiveRows = root.findAccessibilityNodeInfosByText(taskGoal)
-                    .orEmpty()
+                val archiveRows = visibleAccessibilityNodesContaining(root, taskGoal)
                     .filter { node ->
-                        if (!node.isVisibleToUser) return@filter false
-                        val bounds = Rect().also(node::getBoundsInScreen)
+                        var clickTarget: AccessibilityNodeInfo? = node
+                        while (clickTarget != null && !clickTarget.isClickable) clickTarget = clickTarget.parent
+                        if (clickTarget == null) return@filter false
+                        val bounds = Rect().also(clickTarget::getBoundsInScreen)
                         bounds.top >= headerBounds.bottom
                     }
                 for (node in archiveRows) {
@@ -480,7 +480,7 @@ class VideoArtifactPlayerMainActivityInstrumentedTest {
         val deadline = SystemClock.elapsedRealtime() + timeoutMs
         while (SystemClock.elapsedRealtime() < deadline) {
             val root = instrumentation.uiAutomation.rootInActiveWindow
-            val nodes = root?.findAccessibilityNodeInfosByText(text).orEmpty()
+            val nodes = visibleAccessibilityNodesContaining(root, text)
             for (node in nodes) {
                 if (!node.isVisibleToUser) continue
                 var clickable: AccessibilityNodeInfo? = node
@@ -528,6 +528,30 @@ class VideoArtifactPlayerMainActivityInstrumentedTest {
             SystemClock.sleep(100)
         }
         throw AssertionError("The embedded MainActivity player did not advance the persisted URI by 500 ms.")
+    }
+
+    /**
+     * Compose merges TextButton labels into accessibility nodes differently across API 33/34.
+     * UiAutomation's findAccessibilityNodeInfosByText can omit visible merged descendants;
+     * walk the sealed active-window tree and match the visible label/content description instead.
+     */
+    private fun visibleAccessibilityNodesContaining(
+        root: AccessibilityNodeInfo?,
+        text: String
+    ): List<AccessibilityNodeInfo> {
+        if (root == null) return emptyList()
+        val matches = mutableListOf<AccessibilityNodeInfo>()
+        fun visit(node: AccessibilityNodeInfo?) {
+            if (node == null) return
+            if (node.isVisibleToUser && (
+                    node.text?.toString()?.contains(text, ignoreCase = false) == true ||
+                        node.contentDescription?.toString()?.contains(text, ignoreCase = false) == true
+                    )
+            ) matches += node
+            for (index in 0 until node.childCount) visit(node.getChild(index))
+        }
+        visit(root)
+        return matches
     }
 
     private fun containsVisibleText(root: AccessibilityNodeInfo?, text: String): Boolean {
