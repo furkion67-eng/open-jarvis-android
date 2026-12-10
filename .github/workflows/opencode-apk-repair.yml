@@ -6,6 +6,12 @@ on:
   schedule:
     - cron: "*/15 * * * *"
   workflow_dispatch:
+    inputs:
+      target_ref:
+        description: "Branch or ref to inspect and develop against (defaults to the workflow ref)"
+        required: false
+        default: "main"
+        type: string
 
 permissions:
   contents: write
@@ -26,7 +32,16 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
+          ref: ${{ inputs.target_ref || github.ref }}
           fetch-depth: 0
+
+      - name: Report selected development ref
+        env:
+          REQUESTED_REF: ${{ inputs.target_ref || github.ref }}
+        run: |
+          set -euo pipefail
+          echo "Requested ref: $REQUESTED_REF"
+          echo "Checked out commit: $(git rev-parse HEAD)"
 
       - name: Download latest successful APK build diagnostics
         id: diagnostics
