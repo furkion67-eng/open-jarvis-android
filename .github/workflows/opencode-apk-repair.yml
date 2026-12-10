@@ -102,7 +102,7 @@ jobs:
             diagnostics under .autonomous-diagnostics/ (especially patched-source/ and
             BUILD-INFO.txt). If diagnostics are missing or stale, state that limitation and use
             the best available source and CI evidence. Inspect the actual launcher resolution,
-                       Compose startup, Room/Graphify initialization, migrations, eager service/provider
+            Compose startup, Room/Graphify initialization, migrations, eager service/provider
             initialization and Android 13 behavior. Identify a root cause before changing code.
 
             Implement a real source-level fix, add or improve focused automated tests, and run
