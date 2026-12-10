@@ -33,19 +33,33 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
-      - name: Checkout repository
+      - name: Checkout trusted repository context
         uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.target_ref || github.ref }}
+          ref: main
           fetch-depth: 0
 
-      - name: Report selected development ref
+      - name: Validate and checkout requested development branch
         env:
-          REQUESTED_REF: ${{ inputs.target_ref || github.ref }}
+          REQUESTED_REF: ${{ inputs.target_ref || github.ref_name }}
         run: |
           set -euo pipefail
+          case "$REQUESTED_REF" in
+            main|feature/*|integration/*|infra/*) ;;
+            *) echo "Rejected non-allowlisted ref: $REQUESTED_REF" >&2; exit 1 ;;
+          esac
+          if [[ "$REQUESTED_REF" == *".."* || "$REQUESTED_REF" == */ || "$REQUESTED_REF" == *"//"* ]]; then
+            echo "Rejected malformed branch ref." >&2
+            exit 1
+          fi
+          git check-ref-format "refs/heads/$REQUESTED_REF"
+          RESOLVED_SHA="$(git ls-remote --exit-code origin "refs/heads/$REQUESTED_REF" | awk 'NR==1 {print $1}')"
+          test -n "$RESOLVED_SHA"
+          git fetch --no-tags origin "$RESOLVED_SHA"
+          git checkout --detach "$RESOLVED_SHA"
           echo "Requested ref: $REQUESTED_REF"
           echo "Checked out commit: $(git rev-parse HEAD)"
+          test "$(git rev-parse HEAD)" = "$RESOLVED_SHA"
 
       - name: Download latest successful APK build diagnostics
         id: diagnostics
