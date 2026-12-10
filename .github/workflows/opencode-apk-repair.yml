@@ -37,7 +37,7 @@ jobs:
 
       - name: Report selected development ref
         run: |
-          echo "Development ref: ${GITHUB_REF}"
+          echo "Requested ref: ${{ inputs.target_ref || github.ref }}"
           echo "Checked out commit: $(git rev-parse HEAD)"
 
       - name: Download latest successful APK build diagnostics
