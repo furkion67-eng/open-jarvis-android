@@ -63,7 +63,7 @@ jobs:
             exit 0
           fi
           mkdir -p .autonomous-diagnostics
-          printf '%s\\n' '.autonomous-diagnostics/' >> .git/info/exclude
+          printf '%s\n' '.autonomous-diagnostics/' >> .git/info/exclude
           gh api "repos/$GH_REPO/actions/artifacts/$ARTIFACT_ID/zip" > "$RUNNER_TEMP/source-debug-artifact.zip"
           unzip -oq "$RUNNER_TEMP/source-debug-artifact.zip" -d .autonomous-diagnostics
           PATCHED_ZIP="$(find .autonomous-diagnostics -maxdepth 2 -name 'open-jarvis-patched-source.zip' -print -quit)"
@@ -71,7 +71,7 @@ jobs:
             mkdir -p .autonomous-diagnostics/patched-source
             unzip -oq "$PATCHED_ZIP" -d .autonomous-diagnostics/patched-source
           fi
-          printf 'run_id=%s\\nartifact_id=%s\\n' "$RUN_ID" "$ARTIFACT_ID" > .autonomous-diagnostics/BUILD-INFO.txt
+          printf 'run_id=%s\nartifact_id=%s\n' "$RUN_ID" "$ARTIFACT_ID" > .autonomous-diagnostics/BUILD-INFO.txt
           echo "available=true" >> "$GITHUB_OUTPUT"
           echo "Downloaded diagnostic source from APK build run $RUN_ID."
 
