@@ -1,0 +1,11 @@
+com.openjarvis.bridge.SocketProtocolTest: 10 tests, 0 failures, 0 errors
+com.openjarvis.commands.ContactChoiceSelectorTest: 11 tests, 0 failures, 0 errors
+com.openjarvis.commands.ContactMatcherTest: 7 tests, 0 failures, 0 errors
+com.openjarvis.commands.SmsSendResultAggregatorTest: 6 tests, 0 failures, 0 errors
+com.openjarvis.commands.TurkishCommandRouterTest: 20 tests, 0 failures, 0 errors
+com.openjarvis.commands.VoiceDecisionTest: 10 tests, 0 failures, 0 errors
+com.openjarvis.graphify.FuzzyMatcherTest: 5 tests, 0 failures, 0 errors
+com.openjarvis.graphify.GraphifyDbRecoveryTest: 11 tests, 0 failures, 0 errors
+com.openjarvis.startup.LauncherResolutionTest: 1 tests, 0 failures, 0 errors
+com.openjarvis.startup.StartupHardeningTest: 4 tests, 0 failures, 0 errors
+TOTAL: 85 tests, 0 failures, 0 errors

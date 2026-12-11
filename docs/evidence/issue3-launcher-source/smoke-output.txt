@@ -1,0 +1,19 @@
+=== Scenario A: cold launch on a fresh install ===
+fresh-launch: launcher process alive (pid=3413) after 20s
+=== Scenario B: launch with legacy graphify.db (issue #3 device state) ===
+legacy.db: 1 file pushed, 0 skipped. 141.4 MB/s (12288 bytes in 0.000s)
+legacy-db: launcher process alive (pid=4828) after 20s
+graphify.db.unmigratable-1796960330100
+legacy-db: recovery backup created, app stayed alive
+=== Scenario C: instrumented tests (Room recovery end-to-end + analysis engine) ===
+
+com.openjarvis.commands.ConfirmationGatingInstrumentedTest:......
+com.openjarvis.graphify.AnalysisEngineTest:...
+com.openjarvis.graphify.GraphifyDbRecoveryInstrumentedTest:.
+
+Time: 1.311
+
+OK (10 tests)
+
+
+SMOKE-OK: fresh launch, legacy-database launch and instrumented tests all passed
