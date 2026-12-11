@@ -1,16 +1,11 @@
 name: OpenCode autonomous JARVIS developer
 
 on:
-  issue_comment:
-    types: [created]
-  schedule:
-    - cron: "*/15 * * * *"
   workflow_dispatch:
     inputs:
       target_ref:
-        description: "Branch or ref to inspect and develop against (defaults to the workflow ref)"
-        required: false
-        default: "main"
+        description: "Explicit allowlisted development branch (main is forbidden)"
+        required: true
         type: string
 
 permissions:
@@ -25,20 +20,14 @@ concurrency:
 
 jobs:
   develop:
-    if: >-
-      (github.event_name != 'issue_comment' ||
-       (github.event.issue.pull_request != null &&
-        github.event.comment.user.login == github.repository_owner &&
-        github.event.issue.user.login == github.repository_owner &&
-        (contains(github.event.comment.body, '/opencode') || contains(github.event.comment.body, '/oc')))) &&
-      (github.event_name != 'workflow_dispatch' || inputs.target_ref != 'main')
+    if: github.event_name == 'workflow_dispatch' && inputs.target_ref != 'main' && inputs.target_ref != ''
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
       - name: Checkout trusted repository context
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ inputs.target_ref }}
           fetch-depth: 0
 
       - name: Validate and checkout requested development branch
@@ -47,7 +36,7 @@ jobs:
         run: |
           set -euo pipefail
           case "$REQUESTED_REF" in
-            main|feature/*|integration/*|infra/*) ;;
+            feature/*|integration/*|infra/*) ;;
             *) echo "Rejected non-allowlisted ref: $REQUESTED_REF" >&2; exit 1 ;;
           esac
           if [[ "$REQUESTED_REF" == *".."* || "$REQUESTED_REF" == */ || "$REQUESTED_REF" == *"//"* ]]; then
