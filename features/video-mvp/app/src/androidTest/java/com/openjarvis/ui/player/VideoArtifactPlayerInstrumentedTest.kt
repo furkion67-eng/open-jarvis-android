@@ -642,9 +642,17 @@ class VideoArtifactPlayerInstrumentedTest {
         val matches = mutableListOf<AccessibilityNodeInfo>()
         fun visit(node: AccessibilityNodeInfo?) {
             if (node == null) return
+            // Compose exposes the archive row's completion marker as a leading
+            // checkmark in its accessible label. Normalize that decorative prefix only;
+            // retain the requested text match and the caller's enabled/clickable checks.
+            fun matchesRequestedLabel(value: CharSequence?): Boolean {
+                val label = value?.toString().orEmpty()
+                val normalized = label.replaceFirst(Regex("^\\s*✓\\s*"), "")
+                return normalized.contains(text, ignoreCase = false)
+            }
             if (node.isVisibleToUser && (
-                    node.text?.toString()?.contains(text, ignoreCase = false) == true ||
-                        node.contentDescription?.toString()?.contains(text, ignoreCase = false) == true
+                    matchesRequestedLabel(node.text) ||
+                        matchesRequestedLabel(node.contentDescription)
                     )
             ) matches += node
             for (index in 0 until node.childCount) visit(node.getChild(index))
