@@ -595,7 +595,38 @@ class VideoArtifactPlayerInstrumentedTest {
                 SystemClock.sleep(100)
             }
         }
-        throw AssertionError("Could not find and click enabled Compose control: " + text)
+        throw AssertionError(
+            "Could not find and click enabled Compose control: " + text +
+                "\nVisible accessibility tree (text/description, class, clickable, enabled, bounds):\n" +
+                visibleAccessibilityTreeSnapshot(instrumentation.uiAutomation.rootInActiveWindow)
+        )
+    }
+
+    /**
+     * Bounded failure-only diagnostics. Records exposed Compose semantics without changing
+     * the click target, enabled requirement, or playback assertions.
+     */
+    private fun visibleAccessibilityTreeSnapshot(root: AccessibilityNodeInfo?): String {
+        if (root == null) return "<no active accessibility root>"
+        val lines = mutableListOf<String>()
+        lines += "root package=${root.packageName} class=${root.className} windowId=${root.windowId} children=${root.childCount}"
+        fun visit(node: AccessibilityNodeInfo?, depth: Int) {
+            if (node == null || lines.size >= 120 || depth > 24) return
+            if (node.isVisibleToUser) {
+                val textValue = node.text?.toString().orEmpty().take(100)
+                val description = node.contentDescription?.toString().orEmpty().take(100)
+                val bounds = android.graphics.Rect().also(node::getBoundsInScreen)
+                lines += "  ".repeat(depth.coerceAtMost(12)) +
+                    "text=[$textValue] desc=[$description] class=${node.className} " +
+                    "clickable=${node.isClickable} enabled=${node.isEnabled} bounds=$bounds"
+            }
+            for (index in 0 until node.childCount) {
+                if (lines.size >= 120) break
+                visit(node.getChild(index), depth + 1)
+            }
+        }
+        visit(root, 0)
+        return lines.joinToString("\n").ifEmpty { "<no visible nodes>" }
     }
 
     /**
@@ -611,9 +642,17 @@ class VideoArtifactPlayerInstrumentedTest {
         val matches = mutableListOf<AccessibilityNodeInfo>()
         fun visit(node: AccessibilityNodeInfo?) {
             if (node == null) return
+            // Compose exposes the archive row's completion marker as a leading
+            // checkmark in its accessible label. Normalize that decorative prefix only;
+            // retain the requested text match and the caller's enabled/clickable checks.
+            fun matchesRequestedLabel(value: CharSequence?): Boolean {
+                val label = value?.toString().orEmpty()
+                val normalized = label.replaceFirst(Regex("^\\s*✓\\s*"), "")
+                return normalized.contains(text, ignoreCase = false)
+            }
             if (node.isVisibleToUser && (
-                    node.text?.toString()?.contains(text, ignoreCase = false) == true ||
-                        node.contentDescription?.toString()?.contains(text, ignoreCase = false) == true
+                    matchesRequestedLabel(node.text) ||
+                        matchesRequestedLabel(node.contentDescription)
                     )
             ) matches += node
             for (index in 0 until node.childCount) visit(node.getChild(index))
