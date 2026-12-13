@@ -1,0 +1,19 @@
+===== Declared permissions (preserved as approved) =====
+android.permission.BIND_ACCESSIBILITY_SERVICE
+android.permission.SYSTEM_ALERT_WINDOW
+android.permission.FOREGROUND_SERVICE
+android.permission.FOREGROUND_SERVICE_SPECIAL_USE
+android.permission.POST_NOTIFICATIONS
+android.permission.INTERNET
+android.permission.RECORD_AUDIO
+android.permission.CAPTURE_SCREENSHOT
+android.permission.WAKE_LOCK
+android.permission.SEND_SMS
+android.permission.CALL_PHONE
+android.permission.READ_CONTACTS
+===== Services and protection =====
+.accessibility.JarvisAccessibilityService permission= android.permission.BIND_ACCESSIBILITY_SERVICE
+.ui.OverlayService permission= None
+.local.DownloadService permission= None
+===== Accessibility capabilities =====
+accessibilityservice resource= @xml/accessibility_service_config

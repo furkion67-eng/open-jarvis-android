@@ -1,0 +1,42 @@
+Files orig/open-jarvis-main/app/build.gradle and pr260/open-jarvis-main/app/build.gradle differ
+Files orig/open-jarvis-main/app/src/androidTest/java/com/openjarvis/graphify/GraphifyDbRecoveryInstrumentedTest.kt and pr260/open-jarvis-main/app/src/androidTest/java/com/openjarvis/graphify/GraphifyDbRecoveryInstrumentedTest.kt differ
+Files orig/open-jarvis-main/app/src/main/AndroidManifest.xml and pr260/open-jarvis-main/app/src/main/AndroidManifest.xml differ
+Files orig/open-jarvis-main/app/src/main/java/com/openjarvis/accessibility/ActionExecutor.kt and pr260/open-jarvis-main/app/src/main/java/com/openjarvis/accessibility/ActionExecutor.kt differ
+Files orig/open-jarvis-main/app/src/main/java/com/openjarvis/accessibility/JarvisAccessibilityService.kt and pr260/open-jarvis-main/app/src/main/java/com/openjarvis/accessibility/JarvisAccessibilityService.kt differ
+Files orig/open-jarvis-main/app/src/main/java/com/openjarvis/accessibility/ScreenReader.kt and pr260/open-jarvis-main/app/src/main/java/com/openjarvis/accessibility/ScreenReader.kt differ
+Files orig/open-jarvis-main/app/src/main/java/com/openjarvis/agent/AgentCore.kt and pr260/open-jarvis-main/app/src/main/java/com/openjarvis/agent/AgentCore.kt differ
+Files orig/open-jarvis-main/app/src/main/java/com/openjarvis/agent/PromptEngine.kt and pr260/open-jarvis-main/app/src/main/java/com/openjarvis/agent/PromptEngine.kt differ
+Files orig/open-jarvis-main/app/src/main/java/com/openjarvis/agent/ProviderFallbackChain.kt and pr260/open-jarvis-main/app/src/main/java/com/openjarvis/agent/ProviderFallbackChain.kt differ
+Files orig/open-jarvis-main/app/src/main/java/com/openjarvis/agent/SelfHealingExecutor.kt and pr260/open-jarvis-main/app/src/main/java/com/openjarvis/agent/SelfHealingExecutor.kt differ
+Files orig/open-jarvis-main/app/src/main/java/com/openjarvis/automation/AutomationDB.kt and pr260/open-jarvis-main/app/src/main/java/com/openjarvis/automation/AutomationDB.kt differ
+Files orig/open-jarvis-main/app/src/main/java/com/openjarvis/automation/AutomationManager.kt and pr260/open-jarvis-main/app/src/main/java/com/openjarvis/automation/AutomationManager.kt differ
+Files orig/open-jarvis-main/app/src/main/java/com/openjarvis/builder/AppBuilderMode.kt and pr260/open-jarvis-main/app/src/main/java/com/openjarvis/builder/AppBuilderMode.kt differ
+Files orig/open-jarvis-main/app/src/main/java/com/openjarvis/graphify/GraphifyDbRecovery.kt and pr260/open-jarvis-main/app/src/main/java/com/openjarvis/graphify/GraphifyDbRecovery.kt differ
+Files orig/open-jarvis-main/app/src/main/java/com/openjarvis/graphify/GraphifyRepository.kt and pr260/open-jarvis-main/app/src/main/java/com/openjarvis/graphify/GraphifyRepository.kt differ
+Files orig/open-jarvis-main/app/src/main/java/com/openjarvis/graphify/nodes/TaskNodeDao.kt and pr260/open-jarvis-main/app/src/main/java/com/openjarvis/graphify/nodes/TaskNodeDao.kt differ
+Files orig/open-jarvis-main/app/src/main/java/com/openjarvis/intelligence/AIAppInteractor.kt and pr260/open-jarvis-main/app/src/main/java/com/openjarvis/intelligence/AIAppInteractor.kt differ
+Files orig/open-jarvis-main/app/src/main/java/com/openjarvis/intelligence/JarvisNotificationListener.kt and pr260/open-jarvis-main/app/src/main/java/com/openjarvis/intelligence/JarvisNotificationListener.kt differ
+Files orig/open-jarvis-main/app/src/main/java/com/openjarvis/llm/UniversalAdapter.kt and pr260/open-jarvis-main/app/src/main/java/com/openjarvis/llm/UniversalAdapter.kt differ
+Files orig/open-jarvis-main/app/src/main/java/com/openjarvis/llm/providers/GroqProvider.kt and pr260/open-jarvis-main/app/src/main/java/com/openjarvis/llm/providers/GroqProvider.kt differ
+Files orig/open-jarvis-main/app/src/main/java/com/openjarvis/llm/providers/Providers.kt and pr260/open-jarvis-main/app/src/main/java/com/openjarvis/llm/providers/Providers.kt differ
+Files orig/open-jarvis-main/app/src/main/java/com/openjarvis/local/ModelManager.kt and pr260/open-jarvis-main/app/src/main/java/com/openjarvis/local/ModelManager.kt differ
+Files orig/open-jarvis-main/app/src/main/java/com/openjarvis/mcp/MCPClient.kt and pr260/open-jarvis-main/app/src/main/java/com/openjarvis/mcp/MCPClient.kt differ
+Files orig/open-jarvis-main/app/src/main/java/com/openjarvis/skills/SkillEngine.kt and pr260/open-jarvis-main/app/src/main/java/com/openjarvis/skills/SkillEngine.kt differ
+Files orig/open-jarvis-main/app/src/main/java/com/openjarvis/ui/MainActivity.kt and pr260/open-jarvis-main/app/src/main/java/com/openjarvis/ui/MainActivity.kt differ
+Files orig/open-jarvis-main/app/src/main/java/com/openjarvis/ui/SettingsActivity.kt and pr260/open-jarvis-main/app/src/main/java/com/openjarvis/ui/SettingsActivity.kt differ
+Only in pr260/open-jarvis-main/app/src/main/java/com/openjarvis/ui: VoiceCommandActivity.kt
+Files orig/open-jarvis-main/app/src/main/java/com/openjarvis/ui/dashboard/DashboardScreen.kt and pr260/open-jarvis-main/app/src/main/java/com/openjarvis/ui/dashboard/DashboardScreen.kt differ
+Files orig/open-jarvis-main/app/src/main/java/com/openjarvis/ui/onboarding/OnboardingActivity.kt and pr260/open-jarvis-main/app/src/main/java/com/openjarvis/ui/onboarding/OnboardingActivity.kt differ
+Files orig/open-jarvis-main/app/src/main/java/com/openjarvis/ui/overlay/FloatingOverlayWidget.kt and pr260/open-jarvis-main/app/src/main/java/com/openjarvis/ui/overlay/FloatingOverlayWidget.kt differ
+Files orig/open-jarvis-main/app/src/main/java/com/openjarvis/ui/settings/SettingsScreen.kt and pr260/open-jarvis-main/app/src/main/java/com/openjarvis/ui/settings/SettingsScreen.kt differ
+Only in pr260/open-jarvis-main/app/src/main/java/com/openjarvis/ui: theme
+Files orig/open-jarvis-main/app/src/main/java/com/openjarvis/ui/tutorial/TutorialMode.kt and pr260/open-jarvis-main/app/src/main/java/com/openjarvis/ui/tutorial/TutorialMode.kt differ
+Files orig/open-jarvis-main/app/src/main/java/com/openjarvis/vision/ScreenshotCapture.kt and pr260/open-jarvis-main/app/src/main/java/com/openjarvis/vision/ScreenshotCapture.kt differ
+Files orig/open-jarvis-main/app/src/main/java/com/openjarvis/vision/VisionModule.kt and pr260/open-jarvis-main/app/src/main/java/com/openjarvis/vision/VisionModule.kt differ
+Files orig/open-jarvis-main/app/src/main/java/com/openjarvis/voice/AndroidSTTEngine.kt and pr260/open-jarvis-main/app/src/main/java/com/openjarvis/voice/AndroidSTTEngine.kt differ
+Files orig/open-jarvis-main/app/src/main/java/com/openjarvis/voice/AndroidTTSEngine.kt and pr260/open-jarvis-main/app/src/main/java/com/openjarvis/voice/AndroidTTSEngine.kt differ
+Files orig/open-jarvis-main/app/src/main/java/com/openjarvis/voice/VoiceManager.kt and pr260/open-jarvis-main/app/src/main/java/com/openjarvis/voice/VoiceManager.kt differ
+Files orig/open-jarvis-main/app/src/main/java/com/openjarvis/watch/ScreenWatcher.kt and pr260/open-jarvis-main/app/src/main/java/com/openjarvis/watch/ScreenWatcher.kt differ
+Files orig/open-jarvis-main/app/src/test/java/com/openjarvis/graphify/GraphifyDbRecoveryTest.kt and pr260/open-jarvis-main/app/src/test/java/com/openjarvis/graphify/GraphifyDbRecoveryTest.kt differ
+Only in pr260/open-jarvis-main/app/src/test/java/com/openjarvis: startup
+Only in pr260/open-jarvis-main: gradle.properties

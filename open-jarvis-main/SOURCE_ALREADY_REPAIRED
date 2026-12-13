@@ -1,0 +1,8 @@
+This source tree already contains every repair that scripts/repair_sources.py used
+to apply at build time (launcher manifest, startup hardening, Dashboard guards,
+compile fixes, theme files, voice/command integration and crash diagnostics).
+
+Do not rewrite it with scripts/repair_sources.py or
+scripts/add_startup_diagnostics.py; both are no-ops for this marker.
+CI builds open-jarvis-main/ directly. Regenerate the distributable ZIP after any
+source change with scripts/package_source_archive.sh.
