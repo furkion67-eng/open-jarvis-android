@@ -76,6 +76,10 @@ fi
 echo "legacy-db: recovery backup created, app stayed alive"
 
 echo "=== Scenario C: instrumented tests (Room recovery end-to-end + analysis engine) ==="
+adb shell input keyevent KEYCODE_WAKEUP >/dev/null 2>&1 || true
+adb shell wm dismiss-keyguard >/dev/null 2>&1 || true
+adb shell svc power stayon true >/dev/null 2>&1 || true
+adb shell am force-stop "$APP_PKG"
 adb install -r "$TEST_APK" >/dev/null || fail "test APK install failed"
 adb shell am instrument -w "$APP_PKG.test/androidx.test.runner.AndroidJUnitRunner" | tee instrumented.log
 if ! grep -q "OK (" instrumented.log; then

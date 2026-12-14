@@ -1,0 +1,2 @@
+90c76d2fcef8b059a56180bdae60ca0af6835b0813c7e67bc38f88611ee2fb52  app/build/outputs/apk/debug/app-debug.apk
+0560b0a2cd025d0492c40697f374f24e93a5abcbedeaf182e0b532bb488039f8  ../open-jarvis-apk-build-ready(2).zip

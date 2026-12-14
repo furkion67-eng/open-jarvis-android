@@ -1,0 +1,12 @@
+JVM unit tests: 89 total, 0 failures, 0 errors
+com.openjarvis.bridge.SocketProtocolTest tests=10 failures=0 errors=0
+com.openjarvis.commands.ContactChoiceSelectorTest tests=11 failures=0 errors=0
+com.openjarvis.commands.ContactMatcherTest tests=7 failures=0 errors=0
+com.openjarvis.commands.SmsSendResultAggregatorTest tests=6 failures=0 errors=0
+com.openjarvis.commands.TurkishCommandRouterTest tests=20 failures=0 errors=0
+com.openjarvis.commands.VoiceDecisionTest tests=10 failures=0 errors=0
+com.openjarvis.graphify.FuzzyMatcherTest tests=5 failures=0 errors=0
+com.openjarvis.graphify.GraphifyDbRecoveryTest tests=14 failures=0 errors=0
+com.openjarvis.startup.LauncherResolutionTest tests=1 failures=0 errors=0
+com.openjarvis.startup.PackagedArchiveParityTest tests=1 failures=0 errors=0
+com.openjarvis.startup.StartupHardeningTest tests=4 failures=0 errors=0
