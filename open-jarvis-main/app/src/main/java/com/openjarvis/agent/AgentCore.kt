@@ -215,20 +215,27 @@ fun executeTask(cleanCommand: String) {
                         _state.value = AgentState.Done("done in ${latency}ms")
                     },
                     onFailure = { error ->
+                        android.util.Log.e("OpenJarvis", "LLM request failed", error)
+                        val raw = error.message.orEmpty()
                         val msg = when {
-                            error.message?.contains("401") == true -> "Invalid API key"
-                            error.message?.contains("429") == true -> "Rate limited — wait a moment"
-                            error.message?.contains("timeout") == true -> "Request timed out"
-                            error.message?.contains("Unable to resolve") == true -> "Network error — check connection"
-                            else -> error.message ?: "Unknown error"
+                            raw.contains("401") || raw.contains("invalid_api_key", true) ||
+                                raw.contains("Invalid API Key", true) -> "API anahtarı geçersiz. Ayarlardan kontrol edin."
+                            raw.contains("429") || raw.contains("rate limit", true) -> "Çok fazla istek. Biraz bekleyip tekrar deneyin."
+                            raw.contains("timeout", true) -> "Yapay zekâ zamanında cevap vermedi. Tekrar deneyin."
+                            raw.contains("Unable to resolve") -> "İnternet bağlantısı yok."
+                            raw.isNotBlank() -> "Yapay zekâ hatası: ${raw.take(160)}"
+                            else -> "Yapay zekâ hatası (${error.javaClass.simpleName})"
                         }
                         _state.value = AgentState.Error(msg)
                         graphifyRepo.logTask(cleanCommand, "failed: $msg", "", 0)
                     }
                 )
             } catch (e: Exception) {
-                _state.value = AgentState.Error(e.message ?: "Unknown error")
-                graphifyRepo.logTask(cleanCommand, "failed: ${e.message}", "", 0)
+                android.util.Log.e("OpenJarvis", "Task failed", e)
+                val msg = e.message?.takeIf { it.isNotBlank() }?.let { "Hata: ${it.take(160)}" }
+                    ?: "Beklenmeyen hata (${e.javaClass.simpleName})"
+                _state.value = AgentState.Error(msg)
+                graphifyRepo.logTask(cleanCommand, "failed: $msg", "", 0)
             }
         }
     }

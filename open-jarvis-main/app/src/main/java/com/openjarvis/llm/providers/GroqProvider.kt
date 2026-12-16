@@ -36,7 +36,7 @@ class GroqProvider(
                         put("content", userMessage)
                     })
                 })
-                put("max_tokens", 1024)
+                put("max_tokens", 2048)
                 put("temperature", 0.1)
                 put("stream", false)
             }.toString()
@@ -49,18 +49,22 @@ class GroqProvider(
                 .build()
             
             HttpClient.client.newCall(request).execute().use { response ->
-                val body = response.body?.string() ?: throw Exception("Empty response")
-                val json = JSONObject(body)
-                if (json.has("choices")) {
-                    json.getJSONArray("choices")
-                        .getJSONObject(0)
-                        .getJSONObject("message")
-                        .getString("content")
-                } else if (json.has("error")) {
-                    throw Exception(json.getJSONObject("error").getString("message"))
-                } else {
-                    throw Exception("Unknown response: $body")
+                val body = response.body?.string()
+                if (body.isNullOrBlank()) throw Exception("HTTP ${response.code}: boş cevap")
+                val json = runCatching { JSONObject(body) }.getOrNull()
+                    ?: throw Exception("HTTP ${response.code}: ${body.take(120)}")
+                if (json.has("error")) {
+                    val err = json.optJSONObject("error")
+                    throw Exception("HTTP ${response.code}: ${err?.optString("message") ?: body.take(120)}")
                 }
+                if (!response.isSuccessful) throw Exception("HTTP ${response.code}: ${body.take(120)}")
+                val message = json.optJSONArray("choices")?.optJSONObject(0)?.optJSONObject("message")
+                    ?: throw Exception("Beklenmeyen cevap: ${body.take(120)}")
+                // Reasoning models (gpt-oss) can return null content when the
+                // token budget is spent on reasoning; never surface "null".
+                val content = if (message.isNull("content")) "" else message.optString("content")
+                if (content.isBlank()) throw Exception("Model boş cevap döndü, tekrar deneyin")
+                content
             }
         }
     }
