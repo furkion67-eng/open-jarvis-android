@@ -1,0 +1,20 @@
+
+com.openjarvis.commands.ConfirmationGatingInstrumentedTest:......
+com.openjarvis.graphify.AnalysisEngineTest:...
+com.openjarvis.graphify.GraphifyDbRecoveryInstrumentedTest:..
+com.openjarvis.startup.MainActivityLaunchInstrumentedTest:
+Error in packagedLauncherIntentResolvesAndReachesResumed(com.openjarvis.startup.MainActivityLaunchInstrumentedTest):
+java.lang.AssertionError: Activity never becomes requested state "[RESUMED]" (last lifecycle transition = "STOPPED")
+	at androidx.test.core.app.ActivityScenario.waitForActivityToBecomeAnyOf(ActivityScenario.java:449)
+	at androidx.test.core.app.ActivityScenario.moveToState(ActivityScenario.java:684)
+	at com.openjarvis.startup.MainActivityLaunchInstrumentedTest.assertActivitySurvivedLaunch(MainActivityLaunchInstrumentedTest.kt:62)
+	at com.openjarvis.startup.MainActivityLaunchInstrumentedTest.packagedLauncherIntentResolvesAndReachesResumed(MainActivityLaunchInstrumentedTest.kt:57)
+.
+
+Time: 53.391
+There was 1 failure:
+1) packagedLauncherIntentResolvesAndReachesResumed(com.openjarvis.startup.MainActivityLaunchInstrumentedTest)
+java.lang.AssertionError: Activity never becomes requested state "[RESUMED]" (last lifecycle transition = "STOPPED")
+	at androidx.test.core.app.ActivityScenario.waitForActivityToBecomeAnyOf(ActivityScenario.java:449)
+	at androidx.test.core.app.ActivityScenario.moveToState(ActivityScenario.java:684)
+	at com.openjarvis.startup.MainActivityLaunchInstrumentedTest.assertActivitySurvivedLaunch(MainActivityLaunchInstrumentedTest.kt:62)

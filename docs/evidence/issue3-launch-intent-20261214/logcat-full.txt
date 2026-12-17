@@ -1,0 +1,345 @@
+--------- beginning of main
+12-14 03:27:49.076  3036  3273 I BugleBlock: BlockedParticipantsUtil#shouldUseSystemBlockedContacts: check haveMigratedContacts from prefs: false
+12-14 03:27:49.085  3036  3036 I Bugle   : SelectedMessagesImpl: Deselected messages []
+12-14 03:27:49.093  3036  3036 W OnBackInvokedCallback: OnBackInvokedCallback is not enabled for the application.
+12-14 03:27:49.093  3036  3036 W OnBackInvokedCallback: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+--------- beginning of system
+12-14 03:27:49.094   484  1712 W PresentationStatsEventLogger: Shouldn't be logging AutofillPresentationEventReported again for same event
+12-14 03:27:49.094   484  1712 D AutofillSession: trigger augmented autofill.
+12-14 03:27:49.097   484  1712 D AutofillSession: Create inline request for augmented autofill
+12-14 03:27:49.101  3036  3036 D ContentCaptureManager: updateWindowAttributes(): window flags=-2122252032
+12-14 03:27:49.102   484   484 D AutofillInlineSuggestionsRequestSession: onCreateInlineSuggestionsRequestLocked called: 1073741824@1433983824
+12-14 03:27:49.102   484  1214 D AutofillInlineSuggestionsRequestSession: onInlineSuggestionsSessionInvalidated() called.
+12-14 03:27:49.136  3036  3253 W SQLiteLog: (28) double-quoted string literal: ""
+12-14 03:27:49.138   484  1214 W PresentationStatsEventLogger: Shouldn't be logging AutofillPresentationEventReported again for same event
+12-14 03:27:49.138   484  1214 D AutofillSession: skip augmented autofill for same view: same view entered
+12-14 03:27:49.167  3036  3036 D MainContentCaptureSession: Flushing 1 event(s) for act:com.google.android.apps.messaging/.main.MainActivity [state=2 (ACTIVE), disabled=false], reason=FULL
+12-14 03:27:49.168  3036  3253 W SQLiteLog: (28) double-quoted string literal: ""
+12-14 03:27:49.168  3036  3253 W SQLiteLog: (28) double-quoted string literal: ""
+12-14 03:27:49.182  3036  3036 I Bugle   : ConversationFragment{id:1}: marking conversation as seen because setConversationFocus.
+12-14 03:27:49.201  1468  1468 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-14 03:27:49.204  1468  1468 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-14 03:27:49.207  3036  3036 D MainContentCaptureSession: Flushing 4 event(s) for act:com.google.android.apps.messaging/.main.MainActivity [state=2 (ACTIVE), disabled=false], reason=VIEW_ROOT
+12-14 03:27:49.207   328   374 W TransactionTracing: Could not find layer handle 0x748b65c7eb30
+12-14 03:27:49.217   744   789 D EGL_emulation: app_time_stats: avg=12524.29ms min=12524.29ms max=12524.29ms count=1
+12-14 03:27:49.304  1468  1468 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x2c001(Normal) imeOptions=0x50000004 privateImeOptions=null actionName=SEND actionLabel=null actionId=0 initialSelStart=7 initialSelEnd=7 initialCapsMode=0x0 hintText=empty label=null packageName=com.google.android.apps.messaging fieldId=2131427800 fieldName=null extras=Bundle[mParcelledData.dataSize=240]}, false)
+12-14 03:27:49.304  1468  1468 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-14 03:27:49.308  1468  1468 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-14 03:27:49.319   484  1712 D AutofillInlineSuggestionsRequestSession: onInlineSuggestionsRequest() received: InlineSuggestionsRequest { maxSuggestionCount = 9, inlinePresentationSpecs = [InlinePresentationSpec { minSize = 116x121, maxSize = 660x121, style = Bundle[mParcelledData.dataSize=2816] }, InlinePresentationSpec { minSize = 116x121, maxSize = 660x121, style = Bundle[mParcelledData.dataSize=2816] }, InlinePresentationSpec { minSize = 116x121, maxSize = 660x121, style = Bundle[mParcelledData.dataSize=2816] }, InlinePresentationSpec { minSize = 116x121, maxSize = 660x121, style = Bundle[mParcelledData.dataSize=2816] }, InlinePresentationSpec { minSize = 116x121, maxSize = 660x121, style = Bundle[mParcelledData.dataSize=2816] }, InlinePresentationSpec { minSize = 116x121, maxSize = 660x121, style = Bundle[mParcelledData.dataSize=2816] }, InlinePresentationSpec { minSize = 116x121, maxSize = 660x121, style = Bundle[mParcelledData.dataSize=2816] }, InlinePresentationSpec { minSize = 116x121, maxSize = 660x121, style = Bundle[mParcelledData.dataSize=2816] }, InlinePresentationSpec { minSize = 116x121, maxSize = 660x121, style = Bundle[mParcelledData.dataSize=2816] }], hostPackageName = com.google.android.inputmethod.latin, supportedLocales = [en_US], extras = Bundle[EMPTY_PARCEL], hostInputToken = android.os.BinderProxy@e3bbf26, hostDisplayId = 0, inlineTooltipPresentationSpec = null }
+12-14 03:27:49.415  3036  3258 W BugleDataModel: MessageDatabaseOperations: Unexpected list of earliest{size:0} is returned.
+12-14 03:27:49.453  1552  2333 D FillCallback: onSuccess(): null
+12-14 03:27:49.455  1552  2333 D AugmentedAutofillService: Service responded nothing in +135ms
+12-14 03:27:49.455   484  2436 D AutofillInlineSuggestionsRequestSession: onInlineSuggestionsResponseLocked called for:1073741824
+12-14 03:27:49.470  3036  3273 W Bugle   : RcsCapabilitiesDataSource: post of Rcs capabilities refresh request failed, contactsServiceResult: Error: (IMS/RCS connection is offline), description: (Currently not registered to IMS)
+12-14 03:27:49.482   484  2436 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.openjarvis/.ui.MainActivity} from uid 0
+12-14 03:27:49.493  3036  3285 W BugleDataModel: SelfParticipantsData: Failed to update self participants' subscription info. updateCount: 0
+12-14 03:27:49.511  3036  3285 W BugleDataModel: SelfParticipantsData: Failed to update self participants' subscription info. updateCount: 0
+12-14 03:27:49.524   484  2436 D CompatibilityChangeReporter: Compat change id reported: 265464455; UID 10174; state: DISABLED
+12-14 03:27:49.524   484  2436 D CompatibilityChangeReporter: Compat change id reported: 265452344; UID 10174; state: DISABLED
+12-14 03:27:49.524   484  2436 D CompatibilityChangeReporter: Compat change id reported: 266124927; UID 10174; state: DISABLED
+12-14 03:27:49.524   484  2436 D CompatibilityChangeReporter: Compat change id reported: 265451093; UID 10174; state: DISABLED
+12-14 03:27:49.524   484  2436 D CompatibilityChangeReporter: Compat change id reported: 265456536; UID 10174; state: DISABLED
+12-14 03:27:49.524   484  2436 D CompatibilityChangeReporter: Compat change id reported: 255940284; UID 10174; state: DISABLED
+12-14 03:27:49.524   484  2436 D CompatibilityChangeReporter: Compat change id reported: 236283604; UID 10174; state: DISABLED
+12-14 03:27:49.524   484  2436 D CompatibilityChangeReporter: Compat change id reported: 263959004; UID 10174; state: DISABLED
+12-14 03:27:49.524   484  2436 D CompatibilityChangeReporter: Compat change id reported: 264304459; UID 10174; state: DISABLED
+12-14 03:27:49.524   484  2436 D CompatibilityChangeReporter: Compat change id reported: 264301586; UID 10174; state: DISABLED
+12-14 03:27:49.524   484  2436 D CompatibilityChangeReporter: Compat change id reported: 254631730; UID 10174; state: DISABLED
+12-14 03:27:49.524   484  2436 D CompatibilityChangeReporter: Compat change id reported: 273509367; UID 10174; state: DISABLED
+12-14 03:27:49.524   484  2436 D CompatibilityChangeReporter: Compat change id reported: 263259275; UID 10174; state: DISABLED
+12-14 03:27:49.525   484  2436 D CompatibilityChangeReporter: Compat change id reported: 194480991; UID 10174; state: ENABLED
+12-14 03:27:49.531  3036  7452 I BugleSearch: Queues icing index update work item. [CONTEXT class_name="IcingIndexUpdateHandlerScheduler" ]
+12-14 03:27:49.547  3036  7452 I Bugle   : ConversationListDataSources: About to invalidate on prefetch, TriggerQuery: TRIGGER: UPDATE class aely COLUMNS MODIFIED [conversation_id, read, seen]
+12-14 03:27:49.549  3036  7452 I BugleNotifications: Marking 1 message(s) as read (shouldMarkAsNotified = true, fromNotification = false) [CONTEXT conversation_id="1" ]
+12-14 03:27:49.607   484  2436 D CompatibilityChangeReporter: Compat change id reported: 174042980; UID 10174; state: DISABLED
+12-14 03:27:49.609   484  2436 D CompatibilityChangeReporter: Compat change id reported: 184838306; UID 10174; state: DISABLED
+12-14 03:27:49.609   484  2436 D CompatibilityChangeReporter: Compat change id reported: 185004937; UID 10174; state: DISABLED
+12-14 03:27:49.609   484  2436 D CompatibilityChangeReporter: Compat change id reported: 181136395; UID 10174; state: DISABLED
+12-14 03:27:49.609   484  2436 D CompatibilityChangeReporter: Compat change id reported: 174042936; UID 10174; state: DISABLED
+12-14 03:27:49.610   484  2436 D CompatibilityChangeReporter: Compat change id reported: 197654537; UID 10174; state: ENABLED
+12-14 03:27:49.610   484  2436 D CompatibilityChangeReporter: Compat change id reported: 205907456; UID 10174; state: ENABLED
+12-14 03:27:49.618  3036  3036 D ContentCaptureManager: updateWindowAttributes(): window flags=-2122252032
+12-14 03:27:49.618   484  2436 W PresentationStatsEventLogger: Shouldn't be logging AutofillPresentationEventReported again for same event
+12-14 03:27:49.619  3036  3036 D ContentCaptureManager: updateWindowAttributes(): window flags=-2122252032
+12-14 03:27:49.638  3036  3258 I BugleSearch: Queues icing index update work item. [CONTEXT class_name="IcingIndexUpdateHandlerScheduler" ]
+12-14 03:27:49.643  3036  3258 I Bugle   : ConversationListDataSources: About to invalidate on prefetch, TriggerQuery: TRIGGER: DELETE aema@724e3d1b
+12-14 03:27:49.646  3036  3258 I BugleSearch: Queues icing index update work item. [CONTEXT class_name="IcingIndexUpdateHandlerScheduler" ]
+12-14 03:27:49.650  3036  3258 I Bugle   : ConversationListDataSources: About to invalidate on prefetch, TriggerQuery: TRIGGER: INSERT class aele
+12-14 03:27:49.651  3036  3258 I Bugle   : ConversationListDataSources: About to invalidate on prefetch, TriggerQuery: TRIGGER: INSERT class aerp
+12-14 03:27:49.656  3036  3258 I Bugle   : ConversationListDataSources: About to invalidate on prefetch, TriggerQuery: TRIGGER: UPDATE class adtp COLUMNS MODIFIED [draft_preview_content_type, draft_preview_uri, show_draft, sort_timestamp, draft_snippet_text, draft_subject_text]
+12-14 03:27:49.670   484   508 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10174; state: DISABLED
+12-14 03:27:49.673   484   508 W ActivityManager: Slow operation: 59ms so far, now at startProcess: done starting proc!
+12-14 03:27:49.675   484   517 W ActivityManager: Slow operation: 51ms so far, now at startProcess: asking zygote to start proc
+12-14 03:27:49.678   744   788 D SplashScreenView: Build android.window.SplashScreenView{df94e2b V.E...... ......ID 0,0-0,0}
+12-14 03:27:49.678   744   788 D SplashScreenView: Icon: view: android.widget.ImageView{9399288 V.ED..... ......I. 0,0-0,0 #10204dd android:id/splashscreen_icon_view} drawable: com.android.wm.shell.startingsurface.SplashscreenIconDrawableFactory$ImmobileIconDrawable@5590421 size: 440
+12-14 03:27:49.678   744   788 D SplashScreenView: Branding: view: android.view.View{8af0046 G.ED..... ......I. 0,0-0,0 #10204dc android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-14 03:27:49.678   484   517 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10174; state: ENABLED
+12-14 03:27:49.684   286   286 D Zygote  : Forked child process 7524
+12-14 03:27:49.688   484   517 W ActivityManager: Slow operation: 64ms so far, now at startProcess: returned from zygote!
+12-14 03:27:49.699  3036  3036 D MainContentCaptureSession: Flushing 1 event(s) for act:com.google.android.apps.messaging/.main.MainActivity [state=2 (ACTIVE), disabled=false], reason=FULL
+12-14 03:27:49.705  7524  7524 I com.openjarvis: Late-enabling -Xcheck:jni
+12-14 03:27:49.706   744   789 W Parcel  : Expecting binder but got null!
+12-14 03:27:49.707   484  1712 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 10174; state: DISABLED
+12-14 03:27:49.707   484  1712 D CompatibilityChangeReporter: Compat change id reported: 273564678; UID 10174; state: DISABLED
+12-14 03:27:49.720   328   374 W TransactionTracing: Could not find layer handle 0x748b65c79550
+12-14 03:27:49.723   328   374 W TransactionTracing: Could not find layer handle 0x748b65c79550
+12-14 03:27:49.729   484  1712 D CoreBackPreview: Window{7931169 u0 Splash Screen com.openjarvis}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@e19648f, mPriority=0}
+12-14 03:27:49.815   484   517 W ActivityManager: Slow operation: 191ms so far, now at startProcess: done updating battery stats
+12-14 03:27:49.815   484   517 W ActivityManager: Slow operation: 191ms so far, now at startProcess: building log message
+12-14 03:27:49.815   484   517 I ActivityManager: Start proc 7524:com.openjarvis/u0a174 for next-top-activity {com.openjarvis/com.openjarvis.ui.MainActivity}
+12-14 03:27:49.815   484   517 W ActivityManager: Slow operation: 191ms so far, now at startProcess: starting to update pids map
+12-14 03:27:49.815   484   517 W ActivityManager: Slow operation: 191ms so far, now at startProcess: done updating pids map
+12-14 03:27:49.876  3036  3270 D MddListenableWorkerFactory: createWorker for class: com.google.android.apps.messaging.shared.datamodel.workqueue.WorkQueueWorkerShim
+12-14 03:27:49.887  3036  7452 I Bugle   : ConversationListDataSources: Invalidate data source during prefetch, loadingStatus: NOT_STARTED
+12-14 03:27:49.917  3036  7448 I BugleDataModel: Processing changed messages for 3
+12-14 03:27:49.926  3036  7448 W SQLiteLog: (28) double-quoted string literal: ""
+12-14 03:27:49.927  3036  7448 W SQLiteLog: (28) double-quoted string literal: ""
+12-14 03:27:49.927  3036  7448 W SQLiteLog: (28) double-quoted string literal: ""
+12-14 03:27:49.965  3036  7448 W BugleAction: Null config in BugleSharedPrefs
+12-14 03:27:49.965  3036  7448 W BugleAction: Failed to get msisdn from Bugle
+12-14 03:27:49.972  3036  3036 I BugleRcsEngine: [2] bgfx.g: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897]
+12-14 03:27:49.977  3036  3036 W BugleConnectivity: getNetworkState: NetworkStateMonitor not found for subId 1.
+12-14 03:27:49.984  3036  3270 W BugleAction: Null config in BugleSharedPrefs
+12-14 03:27:49.986  3036  3270 W BugleAction: Failed to get msisdn from Bugle
+12-14 03:27:49.986  3036  3036 W Bugle   : ComposeMessageView: onDraftRcsConditionsUpdated: couldn't convert draft: keeping as prior type
+12-14 03:27:49.987  2767  4042 I CarrierServices: [65] fjp.f: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897]
+12-14 03:27:49.990  3036  7448 W BugleRcsEngine: [213] RcsProfileService.g: Result is null when getting value for id:4
+12-14 03:27:49.991  3036  7448 W Bugle   : SubscriptionMetadataUtils get: invalid subId = -2
+12-14 03:27:49.993  3036  7448 W Bugle   : SubscriptionMetadataUtils get: invalid subId = -2
+12-14 03:27:49.995  3036  7448 W Bugle   : SubscriptionMetadataUtils get: invalid subId = -2
+12-14 03:27:49.997  6386  7390 I Icing   : Indexing com.google.android.apps.messaging-internal.3p:Message_no_gsa from com.google.android.apps.messaging
+12-14 03:27:50.015  7524  7524 I com.openjarvis: Using CollectorTypeCC GC.
+12-14 03:27:50.019  3036  7448 W Bugle   : SubscriptionMetadataUtils get: invalid subId = -2
+12-14 03:27:50.019  3036  7448 W Bugle   : SubscriptionUtilsAsOfLMR1: getSelfRawNumber: subInfo is null for subscription{id:-1}
+12-14 03:27:50.025  6386  7390 I Icing   : Indexing done com.google.android.apps.messaging-internal.3p:Message_no_gsa
+12-14 03:27:50.033  7524  7524 W com.openjarvis: Unexpected CPU variant for x86: x86_64.
+12-14 03:27:50.033  7524  7524 W com.openjarvis: Known variants: atom, sandybridge, silvermont, kabylake, default
+12-14 03:27:50.041  3036  7448 W BugleAction: No default number, returning empty msisdn
+12-14 03:27:50.045  2767  4988 I CarrierServices: [67] fjp.f: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897]
+12-14 03:27:50.049  2263  2271 I adbd    : jdwp connection from 7524
+12-14 03:27:50.056  3036  3270 W BugleRcsEngine: [52] RcsProfileService.g: Result is null when getting value for id:4
+12-14 03:27:50.057  3036  3270 W Bugle   : SubscriptionMetadataUtils get: invalid subId = -2
+12-14 03:27:50.058  3036  3270 W Bugle   : SubscriptionMetadataUtils get: invalid subId = -2
+12-14 03:27:50.058  3036  3270 W Bugle   : SubscriptionMetadataUtils get: invalid subId = -2
+12-14 03:27:50.059  3036  3270 W Bugle   : SubscriptionMetadataUtils get: invalid subId = -2
+12-14 03:27:50.060  3036  3270 W Bugle   : SubscriptionUtilsAsOfLMR1: getSelfRawNumber: subInfo is null for subscription{id:-1}
+12-14 03:27:50.062  3036  3270 W BugleAction: No default number, returning empty msisdn
+12-14 03:27:50.067  3036  7449 I BugleDataModel: Processing changed messages for 4
+12-14 03:27:50.069  3036  7449 W SQLiteLog: (28) double-quoted string literal: ""
+12-14 03:27:50.069  3036  7449 W SQLiteLog: (28) double-quoted string literal: ""
+12-14 03:27:50.069  3036  7449 W SQLiteLog: (28) double-quoted string literal: ""
+12-14 03:27:50.071  3036  3258 I Bugle   : CopyFileTelephonyPartsCallback: Inserted part has no URI, not copying to local cache, partId: 3
+12-14 03:27:50.073  3036  3258 I Bugle   : ConversationListDataSources: Invalidate data source during prefetch, loadingStatus: NOT_STARTED
+12-14 03:27:50.080  3036  3253 W BugleDataModel: MessageDatabaseOperations: Unexpected list of earliest{size:0} is returned.
+12-14 03:27:50.090  7524  7524 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10174; state: ENABLED
+12-14 03:27:50.104  7524  7524 W ziparchive: Unable to open '/data/app/~~5O_2LZImXHkp2pIp4x9J_g==/com.openjarvis-NT_BSyswWdWD-1-ljD9SGQ==/base.dm': No such file or directory
+12-14 03:27:50.104  7524  7524 W ziparchive: Unable to open '/data/app/~~5O_2LZImXHkp2pIp4x9J_g==/com.openjarvis-NT_BSyswWdWD-1-ljD9SGQ==/base.dm': No such file or directory
+12-14 03:27:50.105  3036  3036 I Bugle   : DraftMessageTypeConverter: draft switching to xMS.
+12-14 03:27:50.116  3036  7448 W BugleAction: Null config in BugleSharedPrefs
+12-14 03:27:50.116  3036  7448 W BugleAction: Failed to get msisdn from Bugle
+12-14 03:27:50.138  2767  4042 I CarrierServices: [65] fjp.f: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897]
+12-14 03:27:50.139  3036  7448 W BugleRcsEngine: [213] RcsProfileService.g: Result is null when getting value for id:4
+12-14 03:27:50.139  3036  7448 W Bugle   : SubscriptionMetadataUtils get: invalid subId = -2
+12-14 03:27:50.164  3036  7526 I BugleNotifications: Starting refreshIncomingMessageNotifications: silent - false, isSmartReplyUpdate - false, isFromNotification - false [CONTEXT conversation_id="-1" ]
+12-14 03:27:50.206  3036  5642 D EGL_emulation: app_time_stats: avg=87.40ms min=16.46ms max=354.72ms count=11
+12-14 03:27:50.206  3036  7448 W Bugle   : SubscriptionMetadataUtils get: invalid subId = -2
+12-14 03:27:50.209  3036  7448 W Bugle   : SubscriptionMetadataUtils get: invalid subId = -2
+12-14 03:27:50.210  3036  7448 W Bugle   : SubscriptionMetadataUtils get: invalid subId = -2
+12-14 03:27:50.218  3036  3036 W BugleConnectivity: getNetworkState: NetworkStateMonitor not found for subId 1.
+12-14 03:27:50.219  3036  7449 W BugleAction: Null config in BugleSharedPrefs
+12-14 03:27:50.219  3036  7449 W BugleAction: Failed to get msisdn from Bugle
+12-14 03:27:50.244  3036  3036 W Bugle   : ComposeMessageView: onDraftRcsConditionsUpdated: couldn't convert draft: keeping as prior type
+12-14 03:27:50.248  3036  3273 W BugleAction: Null config in BugleSharedPrefs
+12-14 03:27:50.260  3036  3273 W BugleAction: Failed to get msisdn from Bugle
+12-14 03:27:50.261  3036  7448 W Bugle   : SubscriptionUtilsAsOfLMR1: getSelfRawNumber: subInfo is null for subscription{id:-1}
+12-14 03:27:50.301  3036  3105 I .apps.messaging: Background young concurrent copying GC freed 77934(3954KB) AllocSpace objects, 6(176KB) LOS objects, 43% free, 16MB/29MB, paused 391us,21us total 141.021ms
+12-14 03:27:50.302  3036  7526 I BugleNotifications: No unseen incoming message notifications
+12-14 03:27:50.302  3036  7526 I BugleNotifications: No incomingMessageNotification created, canceling existing incomingMessageNotifications
+12-14 03:27:50.302  3036  3270 D MddListenableWorkerFactory: createWorker for class: com.google.android.apps.messaging.shared.datamodel.workqueue.WorkQueueWorkerShim
+12-14 03:27:50.305  3036  7537 D MddListenableWorkerFactory: createWorker for class: com.google.android.apps.messaging.shared.datamodel.workqueue.WorkQueueWorkerShim
+12-14 03:27:50.314  2767  4042 I CarrierServices: [65] fjp.f: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897]
+12-14 03:27:50.315  3036  7449 W BugleRcsEngine: [214] RcsProfileService.g: Result is null when getting value for id:4
+12-14 03:27:50.315  3036  7449 W Bugle   : SubscriptionMetadataUtils get: invalid subId = -2
+12-14 03:27:50.315  3036  7449 W Bugle   : SubscriptionMetadataUtils get: invalid subId = -2
+12-14 03:27:50.316  3036  7449 W Bugle   : SubscriptionMetadataUtils get: invalid subId = -2
+12-14 03:27:50.316  3036  7449 W Bugle   : SubscriptionMetadataUtils get: invalid subId = -2
+12-14 03:27:50.316  3036  7449 W Bugle   : SubscriptionUtilsAsOfLMR1: getSelfRawNumber: subInfo is null for subscription{id:-1}
+12-14 03:27:50.317  3036  7449 W BugleAction: No default number, returning empty msisdn
+12-14 03:27:50.337   328   374 W TransactionTracing: Could not find layer handle 0x748b65c7abd0
+12-14 03:27:50.337   328   374 W TransactionTracing: Could not find layer handle 0x748b65c7abd0
+12-14 03:27:50.359  3036  7448 W BugleAction: No default number, returning empty msisdn
+12-14 03:27:50.386  6386  7390 I Icing   : Indexing com.google.android.apps.messaging-internal.3p:Message_no_gsa from com.google.android.apps.messaging
+12-14 03:27:50.403  2767  4988 I CarrierServices: [67] fjp.f: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897]
+12-14 03:27:50.404  3036  3273 W BugleRcsEngine: [53] RcsProfileService.g: Result is null when getting value for id:4
+12-14 03:27:50.405  3036  3273 W Bugle   : SubscriptionMetadataUtils get: invalid subId = -2
+12-14 03:27:50.406  3036  3273 W Bugle   : SubscriptionMetadataUtils get: invalid subId = -2
+12-14 03:27:50.407  3036  3273 W Bugle   : SubscriptionMetadataUtils get: invalid subId = -2
+12-14 03:27:50.414  3036  3273 W Bugle   : SubscriptionMetadataUtils get: invalid subId = -2
+12-14 03:27:50.433  3036  3273 W Bugle   : SubscriptionUtilsAsOfLMR1: getSelfRawNumber: subInfo is null for subscription{id:-1}
+12-14 03:27:50.434  3036  7537 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=41bd5dde-773a-4378-9614-2b96b6df2527, tags={ com.google.android.apps.messaging.shared.datamodel.workqueue.WorkQueueWorkerShim, refresh_message_failure_notification- } ]
+12-14 03:27:50.443  3036  3273 W BugleAction: No default number, returning empty msisdn
+12-14 03:27:50.448  6386  7390 I Icing   : Indexing done com.google.android.apps.messaging-internal.3p:Message_no_gsa
+12-14 03:27:50.451  3036  3273 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=86784a41-5ae2-42d7-9ce6-a4e8bf0e40cc, tags={ com.google.android.apps.messaging.shared.datamodel.workqueue.WorkQueueWorkerShim, refresh_incoming_message_notifications- } ]
+12-14 03:27:50.471  3036  7537 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=ddcd6f59-077f-44e2-baa1-9cb9216a648c, tags={ com.google.android.apps.messaging.shared.datamodel.workqueue.WorkQueueWorkerShim, icing_index_update_handler- } ]
+12-14 03:27:50.480  3036  3285 I BugleDataModel: ParticipantFullRefresh: Number of participants refreshed: 0
+12-14 03:27:50.615   328   374 W TransactionTracing: Could not find layer handle 0x748b65c79f70
+12-14 03:27:50.616   328   374 W TransactionTracing: Could not find layer handle 0x748b65c7c0d0
+12-14 03:27:50.616   328   374 W TransactionTracing: Could not find layer handle 0x748b65c7c0d0
+12-14 03:27:50.616   328   374 W TransactionTracing: Could not find layer handle 0x748b65c79f70
+12-14 03:27:50.621  3036  3036 D MainContentCaptureSession: Flushing 22 event(s) for act:com.google.android.apps.messaging/.main.MainActivity [state=2 (ACTIVE), disabled=false], reason=VIEW_TREE_APPEARING
+12-14 03:27:50.623  3036  3036 D MainContentCaptureSession: Flushing 2 event(s) for act:com.google.android.apps.messaging/.main.MainActivity [state=2 (ACTIVE), disabled=false], reason=VIEW_TREE_APPEARED
+12-14 03:27:50.677   328   374 W TransactionTracing: Could not find layer handle 0x748b65c7d8d0
+12-14 03:27:50.677   328   374 W TransactionTracing: Could not find layer handle 0x748b65c7d8d0
+12-14 03:27:50.722  3036  3285 W BugleDataModel: MarkAsReadAction: message{id:3} no longer exists.
+12-14 03:27:50.724  3036  3285 W BugleConnectivity: getNetworkState: NetworkStateMonitor not found for subId 1.
+12-14 03:27:50.918  7524  7524 D nativeloader: Configuring classloader-namespace for other apk /data/app/~~5O_2LZImXHkp2pIp4x9J_g==/com.openjarvis-NT_BSyswWdWD-1-ljD9SGQ==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~5O_2LZImXHkp2pIp4x9J_g==/com.openjarvis-NT_BSyswWdWD-1-ljD9SGQ==/lib/x86_64:/data/app/~~5O_2LZImXHkp2pIp4x9J_g==/com.openjarvis-NT_BSyswWdWD-1-ljD9SGQ==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.openjarvis
+12-14 03:27:50.923  7524  7524 V GraphicsEnvironment: ANGLE Developer option for 'com.openjarvis' set to: 'default'
+12-14 03:27:50.923  7524  7524 V GraphicsEnvironment: ANGLE GameManagerService for com.openjarvis: false
+12-14 03:27:50.923  7524  7524 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-14 03:27:50.924  7524  7524 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-14 03:27:50.926  7524  7524 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-14 03:27:50.933  7524  7524 D WM-WrkMgrInitializer: Initializing WorkManager with default configuration.
+12-14 03:27:50.950  7524  7524 D WM-PackageManagerHelper: Skipping component enablement for androidx.work.impl.background.systemjob.SystemJobService
+12-14 03:27:50.950  7524  7524 D WM-Schedulers: Created SystemJobScheduler and enabled SystemJobService
+12-14 03:27:50.967  7524  7548 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-14 03:27:50.968  7524  7548 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-14 03:27:50.969  7524  7548 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-14 03:27:50.985  7524  7545 D CompatibilityChangeReporter: Compat change id reported: 160794467; UID 10174; state: ENABLED
+12-14 03:27:50.991  7524  7524 W GraphifyDB: Backed up un-migratable graphify.db: graphify.db.unmigratable-1797218870988
+12-14 03:27:51.003  7524  7524 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10174; state: DISABLED
+12-14 03:27:51.005  7524  7546 W Parcel  : Expecting binder but got null!
+12-14 03:27:51.007   484  1214 D CoreBackPreview: Window{4247bba u0 com.openjarvis/com.openjarvis.ui.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@8f4b9c8, mPriority=0}
+12-14 03:27:51.053  1710  2594 I WorkerManager: dispose()
+12-14 03:27:51.054  1710  2594 W A       : Queue length for executor EventBus is now 11. Perhaps some tasks are too long, or the pool is too small.
+12-14 03:27:51.075  3036  3290 I BugleNetwork: GaiaBindManagerImpl: Start bind handler if there is a GAIA account associated with CMS
+12-14 03:27:51.076  3036  3245 I BugleNetwork: GaiaBindManagerImpl: No GAIA account is linked.
+12-14 03:27:51.116  7524  7524 W com.openjarvis: Method java.lang.Object androidx.compose.runtime.snapshots.SnapshotStateMap.mutate(kotlin.jvm.functions.Function1) failed lock verification and will run slower.
+12-14 03:27:51.116  7524  7524 W com.openjarvis: Common causes for lock verification issues are non-optimized dex code
+12-14 03:27:51.116  7524  7524 W com.openjarvis: and incorrect proguard optimizations.
+12-14 03:27:51.116  7524  7524 W com.openjarvis: Method void androidx.compose.runtime.snapshots.SnapshotStateMap.update(kotlin.jvm.functions.Function1) failed lock verification and will run slower.
+12-14 03:27:51.116  7524  7524 W com.openjarvis: Method boolean androidx.compose.runtime.snapshots.SnapshotStateMap.removeIf$runtime_release(kotlin.jvm.functions.Function1) failed lock verification and will run slower.
+12-14 03:27:51.157  7524  7524 W com.openjarvis: Method boolean androidx.compose.runtime.snapshots.SnapshotStateList.conditionalUpdate(kotlin.jvm.functions.Function1) failed lock verification and will run slower.
+12-14 03:27:51.158  7524  7524 W com.openjarvis: Method java.lang.Object androidx.compose.runtime.snapshots.SnapshotStateList.mutate(kotlin.jvm.functions.Function1) failed lock verification and will run slower.
+12-14 03:27:51.158  7524  7524 W com.openjarvis: Method void androidx.compose.runtime.snapshots.SnapshotStateList.update(kotlin.jvm.functions.Function1) failed lock verification and will run slower.
+12-14 03:27:51.216  7524  7546 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_multi_configs ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-14 03:27:51.229  7524  7546 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-14 03:27:51.230  7524  7546 D EGL_emulation: eglCreateContext: 0x7c7e0d5cc310: maj 3 min 0 rcv 3
+12-14 03:27:51.231   328   374 W TransactionTracing: Could not find layer handle 0x748b65c794f0
+12-14 03:27:51.231   328   374 W TransactionTracing: Could not find layer handle 0x748b65c7a450
+12-14 03:27:51.232  7524  7546 D EGL_emulation: eglMakeCurrent: 0x7c7e0d5cc310: ver 3 0 (tinfo 0x7c80349ba080) (first time)
+12-14 03:27:51.242   127   127 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-14 03:27:51.242  7524  7546 I Gralloc4: mapper 4.x is not supported
+12-14 03:27:51.259   127   127 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.allocator@4.0::IAllocator/default in either framework or device VINTF manifest.
+12-14 03:27:51.260   126   126 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-14 03:27:51.260  7524  7546 W Gralloc4: allocator 4.x is not supported
+12-14 03:27:51.270  7524  7546 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_multi_configs ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-14 03:27:51.469   942  1227 D BtGatt.ScanManager: uid 10119 isForeground true scanMode -1
+12-14 03:27:51.469   942  1227 D BtGatt.ScanManager: uid 10119 isForeground true scanMode -1
+12-14 03:27:51.472   484  2306 D AutofillSession: Set the response has expired.
+12-14 03:27:51.472   484  2306 W PresentationStatsEventLogger: Shouldn't be logging AutofillPresentationEventReported again for same event
+12-14 03:27:51.476   484   505 W ziparchive: Unable to open '/data/app/~~5O_2LZImXHkp2pIp4x9J_g==/com.openjarvis-NT_BSyswWdWD-1-ljD9SGQ==/base.dm': No such file or directory
+12-14 03:27:51.478   484   505 I ActivityTaskManager: Displayed com.openjarvis/.ui.MainActivity: +1s993ms
+12-14 03:27:51.509   328   374 W TransactionTracing: Could not find layer handle 0x748b65c7f010
+12-14 03:27:51.537   744   789 D EGL_emulation: app_time_stats: avg=382.68ms min=6.42ms max=2185.40ms count=6
+12-14 03:27:51.566   484  2306 D CompatibilityChangeReporter: Compat change id reported: 214016041; UID 10174; state: ENABLED
+12-14 03:27:51.568  1468  1468 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-14 03:27:51.572  6284  6587 I FontLog : Received query Noto Color Emoji Compat, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-14 03:27:51.572  1468  1468 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-14 03:27:51.572  1468  1468 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.openjarvis fieldId=-1 fieldName=null extras=null}, false)
+12-14 03:27:51.572  1468  1468 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-14 03:27:51.574  6284  6587 I FontLog : Query [emojicompat-emoji-font] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-14 03:27:51.582   942  1227 D BtGatt.ScanManager: uid 10119 isForeground true scanMode -1
+12-14 03:27:51.582   942  1227 D BtGatt.ScanManager: uid 10119 isForeground true scanMode -1
+12-14 03:27:51.599  1468  1468 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-14 03:27:51.605  6284  6587 I FontLog : Fetch {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+12-14 03:27:51.616  6284  6322 I FontLog : Pulling font file for id = 2, cache size = 2 [CONTEXT service_id=132 ]
+12-14 03:27:51.622  6284  6587 I FontLog : Pulling font file for id = 2, cache size = 2 [CONTEXT service_id=132 ]
+12-14 03:27:51.900   744   780 W Looper  : Slow delivery took 32ms wmshell.main h=android.os.Handler c=com.android.systemui.scrim.ScrimView$$ExternalSyntheticLambda2@357d21e m=0
+12-14 03:27:51.948  3036  7537 I BugleJobs: GenericWorkerQueueAction: Work found
+12-14 03:27:51.993  3036  3253 W TextClassifierLibImpl: Failed to initialize, using the fallback.
+12-14 03:27:51.993  3036  3253 D androidtc: Initializing SystemTextClassifier, type = System
+12-14 03:27:52.080   484  2436 W InputManager-JNI: Input channel object '7931169 Splash Screen com.openjarvis (client)' was disposed without first being removed with the input manager!
+12-14 03:27:52.082   484  1214 D CoreBackPreview: Window{7931169 u0 Splash Screen com.openjarvis EXITING}: Setting back callback null
+12-14 03:27:52.085  1552  2630 I AiAiTextClassifier: GenerateLinks did not find valid links, returning empty result
+12-14 03:27:52.091   744   780 W Looper  : Drained
+12-14 03:27:52.092  3036  3290 W Bugle   : RegexMessageConfigManager: Could not parse input stream
+12-14 03:27:52.092  3036  3290 W Bugle   : java.io.IOException: Could not get URI for file:, mdd_file {    id: regex_patterns
+12-14 03:27:52.092  3036  3290 W Bugle   :     group: scripted_reply
+12-14 03:27:52.092  3036  3290 W Bugle   : }
+12-14 03:27:52.092  3036  3290 W Bugle   : 	at akum.f(PG:1)
+12-14 03:27:52.092  3036  3290 W Bugle   : 	at akui.a(Unknown Source:6)
+12-14 03:27:52.092  3036  3290 W Bugle   : 	at cdyi.a(PG:2)
+12-14 03:27:52.092  3036  3290 W Bugle   : 	at cdyc.a(PG:1)
+12-14 03:27:52.092  3036  3290 W Bugle   : 	at cdxi.d(PG:2)
+12-14 03:27:52.092  3036  3290 W Bugle   : 	at cdxk.run(PG:9)
+12-14 03:27:52.092  3036  3290 W Bugle   : 	at bkac.run(PG:1)
+12-14 03:27:52.092  3036  3290 W Bugle   : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-14 03:27:52.092  3036  3290 W Bugle   : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-14 03:27:52.092  3036  3290 W Bugle   : 	at bjzl.run(PG:2)
+12-14 03:27:52.092  3036  3290 W Bugle   : 	at java.lang.Thread.run(Thread.java:1012)
+12-14 03:27:52.092  3036  3290 W Bugle   : 	at bkam.run(PG:5)
+12-14 03:27:52.097  3036  7526 I BugleJobs: GenericWorkerQueueAction: Rescheduling immediately to continue processing since we didn't yet reach the end.
+12-14 03:27:52.111  3036  3285 I BugleJobs: GenericWorkerQueueAction: Bailing early, no work found, no failed work found
+12-14 03:27:54.278  1414  6810 I DialerOmtpVvmCarrierConfigHelper: com.android.voicemail.impl.OmtpVvmCarrierConfigHelper.handleEvent:527 OmtpEvent:CONFIG_STATUS_SMS_TIME_OUT PhoneAccountHandle: [ComponentName: com.android.phone/com.android.services.telephony.TelephonyConnectionService subId: 1] [CONTEXT enable_persistent_logger=true ]
+12-14 03:27:54.284  1414  1414 I DialerRetryPolicy: com.android.voicemail.impl.scheduling.RetryPolicy.onCompleted:118 discarding deferred status [CONTEXT enable_persistent_logger=true ]
+12-14 03:27:54.286   484   516 D OomAdjuster: Not killing cached processes
+12-14 03:27:54.286  1414  1414 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.prepareStop:371 no more tasks, stopping service if no task are added in 5000 millis [CONTEXT enable_persistent_logger=true ]
+12-14 03:27:54.289  1414  1414 I DialerLogcatLoggingBindings: com.android.dialer.logging.logcat.LogcatLoggingBindings.logImpression:41 Impression: VVM_AUTO_RETRY_ACTIVATION
+12-14 03:27:54.290  1414  1414 I DialerTaskReceiver: com.android.voicemail.impl.scheduling.TaskReceiver.onReceive:68 task received [CONTEXT enable_persistent_logger=true ]
+12-14 03:27:54.291  1414  1414 I DialerTaskReceiver: com.android.voicemail.impl.scheduling.TaskReceiver.onReceive:73 TaskExecutor already running [CONTEXT enable_persistent_logger=true ]
+12-14 03:27:54.291  1414  1414 I DialerTasks: com.android.voicemail.impl.scheduling.Tasks.createTask:59 Task.createTask create task:com.android.voicemail.impl.ActivationTask [CONTEXT enable_persistent_logger=true ]
+12-14 03:27:54.291  1414  1414 I DialerRetryPolicy: com.android.voicemail.impl.scheduling.RetryPolicy.onCreate:81 retry #3 for com.android.voicemail.impl.ActivationTask@581da25 queued, executing in 5000 [CONTEXT enable_persistent_logger=true ]
+12-14 03:27:54.296  1414  1414 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.addTask:299 com.android.voicemail.impl.ActivationTask@581da25 added [CONTEXT enable_persistent_logger=true ]
+12-14 03:27:54.296  1414  1414 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.runNextTask:345 minimal wait time:4996 [CONTEXT enable_persistent_logger=true ]
+12-14 03:27:54.296  1414  1414 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.sleep:355 sleep for 4996 millis [CONTEXT enable_persistent_logger=true ]
+12-14 03:27:56.067  7524  7555 D ProfileInstaller: Installing profile for com.openjarvis
+12-14 03:27:57.629   942  1227 D BtGatt.ScanManager: uid 10119 isForeground true scanMode -1
+12-14 03:27:57.629   942  1227 D BtGatt.ScanManager: uid 10119 isForeground true scanMode -1
+12-14 03:27:59.298  1414  6810 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor$WorkerThreadHandler.handleMessage:221 executing task com.android.voicemail.impl.ActivationTask@581da25 [CONTEXT enable_persistent_logger=true ]
+12-14 03:27:59.299  1414  1414 I DialerLogcatLoggingBindings: com.android.dialer.logging.logcat.LogcatLoggingBindings.logImpression:41 Impression: VVM_ACTIVATION_STARTED
+12-14 03:27:59.300  1414  6810 I DialerPreOMigrationHandler: com.android.voicemail.impl.PreOMigrationHandler.migrate:76 ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, 1, UserHandle{0} already migrated [CONTEXT enable_persistent_logger=true ]
+12-14 03:27:59.303  1414  6810 I DialerOmtpVvmCarrierConfigHelper: com.android.voicemail.impl.OmtpVvmCarrierConfigHelper.isCarrierAppInstalled:637 carrier app not installed in this device [CONTEXT ratelimit_period="1 MINUTES [skipped: 4]" ]
+12-14 03:27:59.304  1414  6810 I DialerVoicemailStatus: com.android.voicemail.impl.VoicemailStatus$Editor.apply:112 enter
+12-14 03:27:59.304  1414  6810 I DialerVoicemailStatusDataServiceImpl: com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.insertOrUpdateVoicemailStatus:196 enter
+12-14 03:27:59.314  1414  7556 I DialerRestVoicemailEnabledFn: com.android.dialer.voicemail.service.impl.vvmclients.rest.RestVoicemailEnabledFn.isEnabled:51 disabled by flag [CONTEXT ratelimit_period="1 MINUTES [skipped: 23]" ]
+12-14 03:27:59.315  1414  7556 I DialerCvvmEnabledFn: com.android.dialer.voicemail.service.impl.vvmclients.omtp.protocol.cvvm.CvvmEnabledFn.isEnabled:37 disabled by flag [CONTEXT ratelimit_period="1 MINUTES [skipped: 11]" ]
+12-14 03:27:59.321  1414  7556 W Settings: Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-14 03:27:59.321  1414  7556 I DialerVoicemailStatusDataServiceImpl: com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.lambda$insertOrUpdateVoicemailStatus$5:213 merged status: # kee@6600c263
+12-14 03:27:59.322  1414  6810 I DialerActivationTask: com.android.voicemail.impl.ActivationTask.onExecuteInBackgroundThread:292 VVM content provider configured - vvm_type_cvvm PhoneAccountHandle: [ComponentName: com.android.phone/com.android.services.telephony.TelephonyConnectionService subId: 1] [CONTEXT enable_persistent_logger=true ]
+12-14 03:27:59.322  1414  6810 I DialerActivationTask: com.android.voicemail.impl.ActivationTask.updateVoicemailsWithIccId:477 conversion disabled [CONTEXT enable_persistent_logger=true ]
+12-14 03:27:59.322  1414  6810 I DialerOmtpVvmCarrierConfigHelper: com.android.voicemail.impl.OmtpVvmCarrierConfigHelper.handleEvent:527 OmtpEvent:CONFIG_ACTIVATING PhoneAccountHandle: [ComponentName: com.android.phone/com.android.services.telephony.TelephonyConnectionService subId: 1] [CONTEXT enable_persistent_logger=true ]
+12-14 03:27:59.322  1414  6810 I DialerVoicemailStatus: com.android.voicemail.impl.VoicemailStatus$Editor.apply:112 enter
+12-14 03:27:59.323  1414  6810 I DialerVoicemailStatusDataServiceImpl: com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.insertOrUpdateVoicemailStatus:196 enter
+12-14 03:27:59.329  1414  7556 W Settings: Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-14 03:27:59.329  1414  7556 I DialerVoicemailStatusDataServiceImpl: com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.lambda$insertOrUpdateVoicemailStatus$5:213 merged status: # kee@6600c263
+12-14 03:27:59.332  1414  6810 I DialerActivationTask: com.android.voicemail.impl.ActivationTask.onExecuteInBackgroundThread:339 sending an activation request [CONTEXT enable_persistent_logger=true ]
+12-14 03:27:59.336   970  1454 D SmsNumberUtils: enter filterDestAddr. destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
+12-14 03:27:59.336   970  1454 D SmsNumberUtils: destAddr is not formatted.
+12-14 03:27:59.336   970  1454 D SmsNumberUtils: leave filterDestAddr, new destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
+12-14 03:27:59.339   484   840 D OomAdjuster: Not killing cached processes
+12-14 03:27:59.340  1414  6810 I DialerLogcatLoggingBindings: com.android.dialer.logging.logcat.LogcatLoggingBindings.logImpression:46 Impression: CVVM_SEND_VVM_SMS
+12-14 03:27:59.345  1414  1414 I DialerStatusSmsFetcher: com.android.voicemail.impl.sms.StatusSmsFetcher.onReceive:106 Request SMS successfully sent [CONTEXT enable_persistent_logger=true ]
+12-14 03:28:00.006  1552  2019 I AiAiEcho: Predicting[0]: 
+12-14 03:28:00.006  1552  2019 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-14 03:28:00.008  1552  2019 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0
+12-14 03:28:00.008  1552  2019 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0
+12-14 03:28:00.012   744   789 D EGL_emulation: app_time_stats: avg=1055.86ms min=20.12ms max=7552.49ms count=8
+12-14 03:28:01.960  6386  7558 I ChimeraConfigurator: Starting update, reason: 4 urgentFeatures: vision.ocr:-1
+12-14 03:28:01.971  6386  7558 I ChimeraConfigurator: Detected pending changes for urgent request: [vision.ocr]. Pending module sets: container:2318189190800+mlkit.ocr.common,tflite_dynamite:2640104055100800+tflite_dynamite,vision_ocr:2316024025100000+vision.ocr
+12-14 03:28:01.976  6386  7558 I GmsDebugLogger: [73] 1801
+12-14 03:28:01.978  6386  7558 W ZappDownloader: No successful module downloads for requested features [vision.ocr].
+12-14 03:28:01.979  6386  7558 I GmsDebugLogger: [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-14 03:28:01.982  6386  7558 W ChimeraConfigService: Retry attempt was throttled. [CONTEXT service_id=264 ]
+12-14 03:28:01.982  6386  7558 I GmsDebugLogger: [83] 1 [vision.ocr]
+12-14 03:28:01.984  6386  7557 W Vision  : Request for optional module download of ocr failed. Request again.
+12-14 03:28:01.984  6386  7557 W Vision  : Would have logged:
+12-14 03:28:01.984  6386  7557 W Vision  : # dsae@37884fe7
+12-14 03:28:01.985  6386  7557 I Vision  : Schedule retrying download ocr at 273544 with backoff 80 seconds
+12-14 03:28:05.588   313   313 E android.hardware.power.stats@1.0-service-mock: Failed to getEnergyData
+12-14 03:28:06.678   484  1214 D OomAdjuster: Not killing cached processes
+12-14 03:28:09.741  7566  7566 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-14 03:28:09.753   127   127 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-14 03:28:09.753  7566  7567 I Gralloc4: mapper 4.x is not supported
+12-14 03:28:09.772  7566  7567 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_multi_configs ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+--------- beginning of kernel
+12-14 03:28:10.090     0     0 I logd    : logdr: UID=0 GID=0 PID=7569 n tail=0 logMask=10 pid=0 start=0ns deadline=0ns

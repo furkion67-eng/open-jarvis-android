@@ -1,0 +1,17 @@
+Original archive manifest vs committed source manifest:
+
+permissions equal: True
+  BIND_ACCESSIBILITY_SERVICE, SYSTEM_ALERT_WINDOW, FOREGROUND_SERVICE,
+  FOREGROUND_SERVICE_SPECIAL_USE, POST_NOTIFICATIONS, INTERNET, RECORD_AUDIO,
+  CAPTURE_SCREENSHOT, WAKE_LOCK, SEND_SMS, CALL_PHONE, READ_CONTACTS
+services equal: True
+  .accessibility.JarvisAccessibilityService permission=BIND_ACCESSIBILITY_SERVICE
+  .ui.OverlayService foregroundServiceType=specialUse
+  .local.DownloadService foregroundServiceType=dataSync
+accessibility capability equal: True
+  meta-data android.accessibilityservice resource=@xml/accessibility_service_config
+res/values/strings.xml: byte-identical (Turkish localization unchanged)
+
+Manifest content delta is limited to the launcher/Settings parent moving from
+.MainActivity to .ui.MainActivity and the VoiceCommandActivity registration that
+the previous build-time repair script already added to every CI APK.

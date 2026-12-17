@@ -1,0 +1,295 @@
+diff --git a/.github/workflows/build-open-jarvis-apk.yml b/.github/workflows/build-open-jarvis-apk.yml
+index 7504898..30cedf4 100644
+--- a/.github/workflows/build-open-jarvis-apk.yml
++++ b/.github/workflows/build-open-jarvis-apk.yml
+@@ -12,96 +12,40 @@ permissions:
+ 
+ jobs:
+   build:
+-    name: Build debug APK
++    name: Clean build (committed source, no patching)
+     runs-on: ubuntu-latest
+     timeout-minutes: 45
+     steps:
+       - name: Checkout repository
+         uses: actions/checkout@v4
+ 
+-      - name: Extract source and locate project
++      # Issue #3 audit requirement: build exactly the committed source.
++      # No repair_sources.py, no inline Python edits and no manifest rewriting.
++      # The ZIP is only a distributable copy; it must match the source tree.
++      - name: Verify committed source and archive parity
+         id: source
+         run: |
+-          unzip -q "open-jarvis-apk-build-ready(2).zip" -d source
+-          SETTINGS_FILE="$(find source -maxdepth 5 \( -name settings.gradle -o -name settings.gradle.kts \) -print -quit)"
+-          test -n "$SETTINGS_FILE"
+-          PROJECT_DIR="$(dirname "$SETTINGS_FILE")"
++          PROJECT_DIR="open-jarvis-main"
++          test -f "$PROJECT_DIR/settings.gradle"
+           test -d "$PROJECT_DIR/app"
++          test -f "$PROJECT_DIR/app/src/main/AndroidManifest.xml"
++          rm -rf /tmp/open-jarvis-archive-check
++          mkdir -p /tmp/open-jarvis-archive-check
++          unzip -q "open-jarvis-apk-build-ready(2).zip" -d /tmp/open-jarvis-archive-check
++          diff -r \
++            --exclude=build \
++            --exclude=.gradle \
++            --exclude=local.properties \
++            "$PROJECT_DIR" \
++            "/tmp/open-jarvis-archive-check/open-jarvis-main"
+           echo "project_dir=$PROJECT_DIR" >> "$GITHUB_OUTPUT"
+-          echo "Project directory: $PROJECT_DIR"
+-          # Fix the launcher component: MainActivity is in com.openjarvis.ui,
+-          # while the Gradle namespace/applicationId is com.openjarvis.
+-          python3 - "$PROJECT_DIR/app/src/main/AndroidManifest.xml" <<'PY'
+-          import pathlib, sys
+-          p = pathlib.Path(sys.argv[1])
+-          s = p.read_text()
+-          s = s.replace('android:name=".MainActivity"', 'android:name=".ui.MainActivity"')
+-          s = s.replace('android:parentActivityName=".MainActivity"', 'android:parentActivityName=".ui.MainActivity"')
+-          p.write_text(s)
+-          PY
+-          python3 scripts/repair_sources.py "$PROJECT_DIR"
+-          # Avoid constructing AgentCore during launcher startup: it eagerly opens
+-          # encrypted provider preferences and is not used by MainActivity's dashboard.
+-          python3 - "$PROJECT_DIR/app/src/main/java/com/openjarvis/ui/MainActivity.kt" <<'PY'
+-          import pathlib, sys
+-          p = pathlib.Path(sys.argv[1])
+-          s = p.read_text()
+-          s = s.replace('import com.openjarvis.agent.AgentCore\n', '')
+-          s = s.replace('import com.openjarvis.agent.AgentState\n', '')
+-          s = s.replace('    private lateinit var agentCore: AgentCore\n', '')
+-          s = s.replace('        agentCore = AgentCore(this)\n', '')
+-          s = s.replace('                val agentState by agentCore.state.collectAsState()\n', '')
+-          # Defer Room repository construction into a guarded Compose state.
+-          # A database initialization exception must not terminate MainActivity.
+-          s = s.replace('    private lateinit var graphifyRepo: GraphifyRepository\n', '')
+-          s = s.replace('        graphifyRepo = GraphifyRepository(this)\n', '')
+-          s = s.replace(
+-              '                val context = LocalContext.current\n',
+-              '                val context = LocalContext.current\n                val graphifyRepoResult = remember { runCatching { GraphifyRepository(applicationContext) } }\n'
+-          )
+-          s = s.replace(
+-              '                        graphifyRepo = graphifyRepo,\n',
+-              '                        graphifyRepo = graphifyRepoResult.getOrThrow(),\n'
+-          )
+-          # If repository creation fails, show a recoverable diagnostic screen.
+-          s = s.replace(
+-              '                } else {\n                    DashboardScreen(',
+-              '''                } else if (graphifyRepoResult.isFailure) {
+-                      androidx.compose.material3.Surface(modifier = Modifier.fillMaxSize()) {
+-                          androidx.compose.material3.Text(
+-                              text = "Open Jarvis could not initialize local storage.\\n" +
+-                                  (graphifyRepoResult.exceptionOrNull()?.message ?: "Unknown startup error"),
+-                              modifier = Modifier.padding(24.dp)
+-                          )
+-                      }
+-                  } else {
+-                      DashboardScreen('''
+-          )
+-          p.write_text(s)
+-          # Keep the launcher/dashboard alive if the local Room database cannot
+-          # be opened (for example, an older on-device schema or corrupt DB).
+-          dashboard = p.parent / "dashboard" / "DashboardScreen.kt"
+-          ds = dashboard.read_text()
+-          ds = ds.replace(
+-              "        recentTasks = graphifyRepo.getRecentTasks(10)\\n        mostUsedApps = graphifyRepo.getMostUsedApps(4)",
+-              """        try {
+-                  recentTasks = graphifyRepo.getRecentTasks(10)
+-                  mostUsedApps = graphifyRepo.getMostUsedApps(4)
+-              } catch (e: Exception) {
+-                  android.util.Log.e("OpenJarvis", "Dashboard database load failed", e)
+-                  recentTasks = emptyList()
+-                  mostUsedApps = emptyList()
+-              }"""
+-          )
+-          dashboard.write_text(ds)
+-          PY
+-          python3 scripts/add_startup_diagnostics.py "$PROJECT_DIR"
+-          ls -la "$PROJECT_DIR"
++          echo "source_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
++          echo "Source archive matches committed source; no build-time patching will run."
+ 
+       - name: Audit declared Android permissions (no permission changes)
+         working-directory: ${{ steps.source.outputs.project_dir }}
+         run: |
+-          python3 - <<'PY'
++          python3 - <<'PY' | tee permissions.txt
+           import xml.etree.ElementTree as ET
+           p = 'app/src/main/AndroidManifest.xml'
+           root = ET.parse(p).getroot()
+@@ -112,6 +56,10 @@ jobs:
+           print('===== Services and protection =====')
+           for node in root.findall('./application/service'):
+               print(node.get(ns + 'name'), 'permission=', node.get(ns + 'permission'))
++          print('===== Accessibility capabilities =====')
++          for node in root.iter('meta-data'):
++              if node.get(ns + 'name') == 'android.accessibilityservice':
++                  print('accessibilityservice resource=', node.get(ns + 'resource'))
+           PY
+ 
+       - name: Set up JDK 17
+@@ -133,39 +81,60 @@ jobs:
+         with:
+           gradle-version: '8.2'
+ 
+-      - name: Enable AndroidX
+-        working-directory: ${{ steps.source.outputs.project_dir }}
+-        run: |
+-          touch gradle.properties
+-          printf '\nandroid.useAndroidX=true\nandroid.enableJetifier=true\n' >> gradle.properties
+-          cat gradle.properties
+-
+-      - name: Capture failing Kotlin source context
+-        if: always()
++      - name: Configure local Android SDK path
+         working-directory: ${{ steps.source.outputs.project_dir }}
+-        run: |
+-          echo "===== AgentCore.kt ====="
+-          sed -n '285,330p' app/src/main/java/com/openjarvis/agent/AgentCore.kt || true
+-          echo "===== MCPClient.kt ====="
+-          sed -n '1,155p' app/src/main/java/com/openjarvis/mcp/MCPClient.kt || true
+-          echo "===== AutomationManager.kt ====="
+-          sed -n '180,235p' app/src/main/java/com/openjarvis/automation/AutomationManager.kt || true
+-          echo "===== AutomationDB.kt ====="
+-          sed -n '1,100p' app/src/main/java/com/openjarvis/automation/AutomationDB.kt || true
+-          echo "===== TaskNodeDao.kt ====="
+-          sed -n '1,80p' app/src/main/java/com/openjarvis/graphify/nodes/TaskNodeDao.kt || true
++        run: printf 'sdk.dir=%s\n' "$ANDROID_HOME" > local.properties
+ 
+-      - name: Build debug APK
++      - name: Build debug APK, run JVM tests and build instrumented test APK
+         working-directory: ${{ steps.source.outputs.project_dir }}
+         env:
+           GRADLE_OPTS: -Xmx3g -XX:MaxMetaspaceSize=1g -Dorg.gradle.daemon=false -Dorg.gradle.parallel=false -Dorg.gradle.workers.max=1
+-        run: gradle --no-daemon --max-workers=1 --stacktrace assembleDebug
++        run: gradle --no-daemon --max-workers=1 --stacktrace testDebugUnitTest assembleDebug assembleDebugAndroidTest
++
++      - name: Verify the build did not patch committed source
++        working-directory: ${{ github.workspace }}
++        run: |
++          STATUS="$(git status --porcelain --untracked-files=no -- open-jarvis-main)"
++          if [ -n "$STATUS" ]; then
++            echo "Build modified committed source files:"
++            echo "$STATUS"
++            exit 1
++          fi
++          echo "No committed source files were modified during the build."
+ 
+-      - name: Run JVM unit tests and build instrumented test APK
++      - name: Record source SHA, APK checksum and launcher
+         working-directory: ${{ steps.source.outputs.project_dir }}
+-        env:
+-          GRADLE_OPTS: -Xmx3g -XX:MaxMetaspaceSize=1g -Dorg.gradle.daemon=false -Dorg.gradle.parallel=false -Dorg.gradle.workers.max=1
+-        run: gradle --no-daemon --max-workers=1 --stacktrace testDebugUnitTest assembleDebugAndroidTest
++        run: |
++          APK="app/build/outputs/apk/debug/app-debug.apk"
++          TEST_APK="app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk"
++          test -f "$APK"
++          test -f "$TEST_APK"
++          sha256sum "$APK" "$TEST_APK" | tee apk-sha256.txt
++          "$ANDROID_HOME/build-tools/34.0.0/aapt2" dump badging "$APK" \
++            | grep -E '^(package:|launchable-activity:|uses-permission:)' | tee apk-launcher.txt
++          python3 - <<'PY' | tee unit-test-summary.txt
++          import glob, xml.etree.ElementTree as ET
++          tests = failures = errors = skipped = 0
++          for path in glob.glob('app/build/test-results/testDebugUnitTest/*.xml'):
++              root = ET.parse(path).getroot()
++              tests += int(root.get('tests', 0))
++              failures += int(root.get('failures', 0))
++              errors += int(root.get('errors', 0))
++              skipped += int(root.get('skipped', 0))
++          print(f'tests={tests} failures={failures} errors={errors} skipped={skipped}')
++          if failures or errors or tests == 0:
++              raise SystemExit(1)
++          PY
++          {
++            echo "### Clean source build (issue #3)"
++            echo ""
++            echo "- Source commit: \`${{ steps.source.outputs.source_sha }}\`"
++            echo "- Project directory: \`${{ steps.source.outputs.project_dir }}\`"
++            echo "- Build-time source patching: **none**"
++            echo "- APK: \`$(grep 'app-debug.apk$' apk-sha256.txt)\`"
++            echo "- Launcher: \`$(grep '^launchable-activity:' apk-launcher.txt)\`"
++            echo "- JVM tests: \`$(cat unit-test-summary.txt)\`"
++          } >> "$GITHUB_STEP_SUMMARY"
+ 
+       - name: Upload unit test results
+         if: always()
+@@ -184,20 +153,17 @@ jobs:
+           if-no-files-found: error
+           retention-days: 7
+ 
+-      - name: Package patched source for diagnostics
+-        if: always()
+-        working-directory: ${{ steps.source.outputs.project_dir }}
+-        run: |
+-          zip -qr "$GITHUB_WORKSPACE/open-jarvis-patched-source.zip" . -x '*/build/*' '*/.gradle/*'
+-
+-      - name: Upload patched source diagnostics
+-        if: always()
++      - name: Upload build metadata (checksum, launcher, permissions, tests)
+         uses: actions/upload-artifact@v4
+         with:
+-          name: Open-Jarvis-Source-Debug
+-          path: open-jarvis-patched-source.zip
+-          if-no-files-found: warn
+-          retention-days: 2
++          name: Open-Jarvis-Build-Metadata
++          path: |
++            ${{ steps.source.outputs.project_dir }}/apk-sha256.txt
++            ${{ steps.source.outputs.project_dir }}/apk-launcher.txt
++            ${{ steps.source.outputs.project_dir }}/permissions.txt
++            ${{ steps.source.outputs.project_dir }}/unit-test-summary.txt
++          if-no-files-found: error
++          retention-days: 14
+ 
+       - name: Upload APK
+         uses: actions/upload-artifact@v4
+@@ -208,10 +174,14 @@ jobs:
+           retention-days: 14
+ 
+   smoke-test:
+-    name: Emulator launch smoke test (Android 13)
++    name: Emulator launch smoke test (Android ${{ matrix.api-level }})
+     runs-on: ubuntu-latest
+     needs: build
+     timeout-minutes: 30
++    strategy:
++      fail-fast: false
++      matrix:
++        api-level: [33, 34]
+     steps:
+       - name: Checkout repository
+         uses: actions/checkout@v4
+@@ -248,13 +218,13 @@ jobs:
+           fi
+           sqlite3 --version
+ 
+-      - name: Boot Android 13 emulator and run launch smoke scenarios
++      - name: Boot Android emulator and run launch smoke scenarios
+         uses: reactivecircus/android-emulator-runner@v2
+         env:
+           APP_APK: apk/app-debug.apk
+           TEST_APK: apk-tests/app-debug-androidTest.apk
+         with:
+-          api-level: 33
++          api-level: ${{ matrix.api-level }}
+           target: google_apis
+           arch: x86_64
+           script: bash scripts/smoke_test.sh
+@@ -263,7 +233,7 @@ jobs:
+         if: always()
+         uses: actions/upload-artifact@v4
+         with:
+-          name: Open-Jarvis-Smoke-Test
++          name: Open-Jarvis-Smoke-Test-API-${{ matrix.api-level }}
+           path: |
+             screen-*.png
+             crashlog.txt
+@@ -272,4 +242,3 @@ jobs:
+             databases.txt
+           if-no-files-found: warn
+           retention-days: 7
+-

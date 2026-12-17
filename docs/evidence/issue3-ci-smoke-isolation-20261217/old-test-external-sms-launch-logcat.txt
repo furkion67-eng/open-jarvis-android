@@ -1,0 +1,8 @@
+81:12-17 01:44:38.747  7346  7362 I TestRunner: started: confirmingSmsWithoutSendSmsPermissionNeverClaimsSent(com.openjarvis.commands.ConfirmationGatingInstrumentedTest)
+82:12-17 01:44:38.750   483  2127 I ActivityTaskManager: START u0 {act=android.intent.action.SENDTO dat=smsto:xxxxxxxxxxxxxx flg=0x10000000 cmp=com.google.android.apps.messaging/.ui.conversation.LaunchConversationActivity (has extras)} from uid 10174
+137:12-17 01:44:38.914   483   505 I ActivityTaskManager: Displayed com.google.android.apps.messaging/.ui.conversation.LaunchConversationActivity: +163ms
+184:12-17 01:44:39.124   483  1558 I ActivityTaskManager: START u0 {flg=0x4000001 cmp=com.google.android.apps.messaging/.main.MainActivity (has extras)} from uid 10110
+370:12-17 01:44:40.134   483   505 I ActivityTaskManager: Displayed com.google.android.apps.messaging/.main.MainActivity: +1s9ms
+1674:12-17 01:45:06.893  7533  7549 I TestRunner: started: confirmingSmsWithoutSendSmsPermissionNeverClaimsSent(com.openjarvis.commands.ConfirmationGatingInstrumentedTest)
+1675:12-17 01:45:06.895   483  1558 I ActivityTaskManager: START u0 {act=android.intent.action.SENDTO dat=smsto:xxxxxxxxxxxxxx flg=0x10000000 cmp=com.google.android.apps.messaging/.ui.conversation.LaunchConversationActivity (has extras)} from uid 10174
+1699:12-17 01:45:06.978   483   505 I ActivityTaskManager: Displayed com.google.android.apps.messaging/.ui.conversation.LaunchConversationActivity: +78ms

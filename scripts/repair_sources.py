@@ -4,6 +4,14 @@ import sys
 
 root = Path(sys.argv[1])
 
+# The source tree is now committed with all repairs already applied. Older CI
+# workflows still call this script after extracting the ZIP; rewriting an
+# already-repaired tree is not idempotent, so skip it explicitly. New CI builds
+# the committed source directly and never invokes this script.
+if (root / "SOURCE_ALREADY_REPAIRED").is_file():
+    print("Source already contains committed repairs; skipping build-time rewrite.")
+    raise SystemExit(0)
+
 def edit(rel, fn):
     p = root / rel
     s = p.read_text()
