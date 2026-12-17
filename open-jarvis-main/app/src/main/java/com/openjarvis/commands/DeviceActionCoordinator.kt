@@ -16,10 +16,9 @@ import kotlinx.coroutines.launch
 class DeviceActionCoordinator(
     private val context: android.content.Context,
     private val graphifyRepo: GraphifyRepository,
-    private val scope: CoroutineScope
+    private val scope: CoroutineScope,
+    private val executor: AndroidActionExecutor = AndroidActionExecutor(context)
 ) {
-
-    private val executor = AndroidActionExecutor(context)
 
     private sealed class PendingDeviceAction {
         data class SmsAwaitingBody(val contactName: String?, val number: String) : PendingDeviceAction()

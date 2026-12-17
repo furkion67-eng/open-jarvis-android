@@ -1,0 +1,5 @@
+16:D/PersistedStoragePackageUninstalledReceiver( 4714): Received android.intent.action.PACKAGE_DATA_CLEARED for com.google.android.apps.messaging for u0
+19:I/Icing   ( 6526): doRemovePackageData com.google.android.apps.messaging
+21:D/MediaProvider( 1610): Deleted 0 Android/media items belonging to com.google.android.apps.messaging on /data/user/0/com.google.android.providers.media.module/databases/external.db
+22:D/MediaGrants( 1610): Removed 0 media_grants for com.google.android.apps.messaging. Reason: Package orphaned
+98:I/TestRunner( 9835): started: confirmingSmsWithoutSendSmsPermissionNeverClaimsSent(com.openjarvis.commands.ConfirmationGatingInstrumentedTest)

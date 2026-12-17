@@ -19,7 +19,13 @@ import androidx.core.content.ContextCompat
  *   told to press send there; without CALL_PHONE, the dialer is opened.
  * - Missing contacts permission is reported, never silently ignored.
  */
-class AndroidActionExecutor(private val context: Context) {
+class AndroidActionExecutor(
+    private val context: Context,
+    private val launchExternalActivity: (Intent) -> Unit = { context.startActivity(it) },
+    private val permissionChecker: (String) -> Boolean = { permission ->
+        ContextCompat.checkSelfPermission(context, permission) == PackageManager.PERMISSION_GRANTED
+    }
+) {
 
     sealed class ContactResolution {
         data class Exact(val number: String, val displayName: String) : ContactResolution()
@@ -28,12 +34,9 @@ class AndroidActionExecutor(private val context: Context) {
         object PermissionMissing : ContactResolution()
     }
 
-    fun canSendSmsDirectly(): Boolean = hasPermission(Manifest.permission.SEND_SMS)
-    fun canCallDirectly(): Boolean = hasPermission(Manifest.permission.CALL_PHONE)
-    fun canReadContacts(): Boolean = hasPermission(Manifest.permission.READ_CONTACTS)
-
-    private fun hasPermission(permission: String): Boolean =
-        ContextCompat.checkSelfPermission(context, permission) == PackageManager.PERMISSION_GRANTED
+    fun canSendSmsDirectly(): Boolean = permissionChecker(Manifest.permission.SEND_SMS)
+    fun canCallDirectly(): Boolean = permissionChecker(Manifest.permission.CALL_PHONE)
+    fun canReadContacts(): Boolean = permissionChecker(Manifest.permission.READ_CONTACTS)
 
     fun resolveContactNumber(name: String): ContactResolution {
         if (!canReadContacts()) return ContactResolution.PermissionMissing
@@ -145,7 +148,7 @@ class AndroidActionExecutor(private val context: Context) {
             putExtra("sms_body", body)
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
-        context.startActivity(intent)
+        launchExternalActivity(intent)
         true
     } catch (e: ActivityNotFoundException) {
         false
@@ -157,7 +160,7 @@ class AndroidActionExecutor(private val context: Context) {
     fun placeCall(number: String, directIfPermitted: Boolean): Boolean = try {
         val direct = directIfPermitted && canCallDirectly()
         val action = if (direct) Intent.ACTION_CALL else Intent.ACTION_DIAL
-        context.startActivity(Intent(action, Uri.parse("tel:$number")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        launchExternalActivity(Intent(action, Uri.parse("tel:$number")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         true
     } catch (e: Exception) {
         false
@@ -182,10 +185,10 @@ class AndroidActionExecutor(private val context: Context) {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
         try {
-            context.startActivity(intent)
+            launchExternalActivity(intent)
         } catch (e: ActivityNotFoundException) {
             intent.setPackage(null)
-            context.startActivity(intent)
+            launchExternalActivity(intent)
         }
         true
     } catch (e: Exception) {
@@ -213,7 +216,7 @@ class AndroidActionExecutor(private val context: Context) {
         return try {
             val intent = context.packageManager.getLaunchIntentForPackage(packageName) ?: return false
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            context.startActivity(intent)
+            launchExternalActivity(intent)
             true
         } catch (e: Exception) {
             false

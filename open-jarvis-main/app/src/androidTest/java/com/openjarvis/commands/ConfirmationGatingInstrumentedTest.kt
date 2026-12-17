@@ -1,6 +1,7 @@
 package com.openjarvis.commands
 
 import android.content.Context
+import android.content.Intent
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.openjarvis.agent.AgentState
@@ -10,6 +11,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -28,18 +30,29 @@ import org.junit.runner.RunWith
  * 5. Confirming an SMS without SEND_SMS never claims the message was sent
  *    (issue #5 honesty rule) — it falls back to the prefilled SMS app.
  *
- * Instrumented tests do not hold READ_CONTACTS/SEND_SMS by default, so the
- * permission-missing paths here run against the real OS permission state.
+ * The test executor intercepts external app intents and denies runtime
+ * permissions, so these tests never launch the dialer/SMS/WhatsApp apps or
+ * send a real SMS — even on a device where SEND_SMS was already granted. This
+ * also prevents external apps from stealing foreground focus during the
+ * launcher smoke test later in the same instrumentation run.
  */
 @RunWith(AndroidJUnit4::class)
 class ConfirmationGatingInstrumentedTest {
+
+    private val launchedIntents = mutableListOf<Intent>()
 
     private fun newCoordinator(): DeviceActionCoordinator {
         val context = InstrumentationRegistry.getInstrumentation()
             .targetContext.applicationContext as Context
         val repo = GraphifyRepository(context)
         val scope = CoroutineScope(Dispatchers.Main)
-        return DeviceActionCoordinator(context, repo, scope)
+        launchedIntents.clear()
+        val executor = AndroidActionExecutor(
+            context = context,
+            launchExternalActivity = { launchedIntents.add(it) },
+            permissionChecker = { false }
+        )
+        return DeviceActionCoordinator(context, repo, scope, executor)
     }
 
     @Test
@@ -142,6 +155,13 @@ class ConfirmationGatingInstrumentedTest {
             "without SEND_SMS the app must never claim the SMS was sent, got: $message",
             message.contains("SMS gönderildi")
         )
+        val smsIntent = launchedIntents.singleOrNull { it.action == Intent.ACTION_SENDTO }
+        assertNotNull("expected a prefilled SMS app intent instead of a direct send", smsIntent)
+        assertTrue(
+            "SMS fallback must target smsto: URI, got ${smsIntent!!.dataString}",
+            smsIntent.dataString!!.startsWith("smsto:")
+        )
+        assertEquals("merhaba", smsIntent.getStringExtra("sms_body"))
     }
 
     @Test
